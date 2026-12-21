@@ -665,57 +665,172 @@ function home(){
 }
 
 function about(){
-  return intro(
-    'About Prisanavi Classes',
-    'We teach students in Classes 9–12, JEE Main and NEET to explain the ideas behind every solution and apply them confidently to unfamiliar problems.',
-    button('#programs','All classes','solid','fa-solid fa-layer-group')+button('#materials','Study material & DPPs','outline','fa-solid fa-book-open')
-  )+
-  `<section class="wrap split">
-    ${photo(1,'Physics lesson','eager')}
-    <div>
-      <small><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Our mission</small>
-      <h2>From school foundations to entrance exams</h2>
-      <p>In Classes 9 and 10, we connect the Physics and Chemistry in school Science with the Maths used to describe them. A graph of a journey, for instance, becomes a lesson in both motion and slope.</p>
-      <p>In Classes 11 and 12, we build on those connections with deeper subject work, board answer writing and entrance exam practice. JEE Main students work across all three subjects. NEET preparation focuses on Physics and Chemistry.</p>
-      ${button('courses.html','Browse courses','solid','fa-solid fa-book-open')}
+  const available=/^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+/.test((config.playStore||'').trim());
+  return `<div class="ab-banner">
+    <div class="wrap">
+      <h1>About Us</h1>
+      <div class="ab-crumb"><a href="index.html">Home</a> <span>/</span> About Us</div>
+      <p>Know more about Prisanavi Classes, our journey, live classes on our app, and our commitment to student success.</p>
+    </div>
+  </div>
+
+  <section class="ref-sec" id="who-we-are">
+    <div class="wrap ab-who-grid">
+      <div class="ab-who-media">${photo(10,'Prisanavi Classes sunlit classroom with calculus and geometry on the board','eager')}</div>
+      <div class="ab-who-copy">
+        <h2>Who We Are</h2>
+        <p>Prisanavi Classes is a dedicated coaching institute teaching <strong>Physics, Chemistry and Maths</strong> to students in <strong>Classes 9, 10, 11, 12</strong>, <strong>IIT-JEE / JEE Main</strong> and <strong>NEET</strong>. With structured study material and Daily Practice Papers (DPPs), we focus on clear concepts rather than rote memorisation.</p>
+        <ul class="ab-square-list">
+          <li>Focused coaching for UP Board, CBSE, ICSE/ISC and entrance exams</li>
+          <li>Experienced and dedicated subject faculty for PCM</li>
+          <li>Supportive, disciplined and result-oriented learning environment</li>
+        </ul>
+      </div>
     </div>
   </section>
-  <section class="band band-mist" id="programs"><div class="wrap">
-    <small><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Classes &amp; live sessions</small>
-    <h2>Every batch we teach</h2>
-    <p style="max-width:680px">All programs emphasise clear explanations, live doubt discussion, textbook alignment and consistent written practice.</p>
-    <div class="grid-2">
-      <div class="board-card"><small><i class="fa-solid fa-seedling" aria-hidden="true"></i> Secondary</small><h3>Classes 9 &amp; 10 Foundation &amp; Boards</h3><p>Strong fundamentals in Maths and the Physics and Chemistry sections of Science, helping students master diagrams, equations and step-by-step board answers.</p><ul class="tick-list"><li>UP Board, CBSE and ICSE coverage</li><li>Graph reading and word-problem translation</li><li>Structured answer writing for school exams</li></ul></div>
-      <div class="board-card"><small><i class="fa-solid fa-atom" aria-hidden="true"></i> Senior secondary</small><h3>Classes 11 &amp; 12 PCM</h3><p>Deep conceptual teaching across Physics, Chemistry and Maths to bridge the jump from Class 10 into board derivations and competitive numericals.</p><ul class="tick-list"><li>UP Board, CBSE and ISC alignment</li><li>Vectors, mole calculations, calculus &amp; electrostatics</li><li>Multi-step problem breakdown</li></ul></div>
-      <div class="board-card"><small><i class="fa-solid fa-bolt" aria-hidden="true"></i> Competitive exams</small><h3>JEE Main &amp; NEET Crash Courses</h3><p>Focused revision batches for students who have covered the syllabus and want timed practice switching between topics and eliminating similar wrong choices.</p><ul class="tick-list"><li>JEE Main: Physics, Chemistry &amp; Maths</li><li>NEET: Physics &amp; Chemistry (Biology excluded)</li><li>Error-log revision and speed checks</li></ul></div>
-      <div class="board-card"><small><i class="fa-solid fa-video" aria-hidden="true"></i> Targeted revision</small><h3>Physics Crash Course &amp; Live Classes</h3><p>Dedicated Physics revision across motion, energy, electricity and optics, paired with interactive live classes where doubts are resolved while the problem is on the board.</p><ul class="tick-list"><li>Grouped formula sheets &amp; ray diagrams</li><li>Live question-solving walkthroughs</li><li>Follow-up practice assigned every session</li></ul></div>
+
+  <section class="stats-strip" aria-label="About statistics">
+    <div class="wrap ab-stats-row">
+      <div class="stat-item"><strong>5,000+</strong><span>Students Trained</span></div>
+      <div class="stat-item"><strong>20+</strong><span>Years of Experience</span></div>
+      <div class="stat-item"><strong>100+</strong><span>Toppers</span></div>
+      <div class="stat-item"><strong>9–12</strong><span>Boards, JEE &amp; NEET</span></div>
     </div>
-  </div></section>
-  <section class="wrap split" id="materials">
-    <div>
-      <small><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Study material &amp; DPPs</small>
-      <h2>Practise the right idea every day</h2>
-      <p>Watching a teacher solve a problem is only the first step. Our chapter study material organises definitions, derivations and solved examples cleanly, while Daily Practice Papers (DPPs) keep revision active between lessons.</p>
-      <ul class="tick-list">
-        <li>Topic-wise chapter notes designed for quick revision</li>
-        <li>Daily Practice Papers (DPPs) tied directly to each lesson</li>
-        <li>Worked hints so students can pinpoint the first wrong step</li>
-        <li>Error review brought back into the next live class</li>
-      </ul>
-      ${button('contact.html#inquiry','Ask about study material','outline','fa-solid fa-paper-plane')}
-    </div>
-    ${photo(9,'Printed study material booklets and Daily Practice Papers')}
   </section>
-  ${pillarsBand()}
-  <section class="wrap" id="method">
-    <small><i class="fa-solid fa-route" aria-hidden="true"></i> Our process</small>
-    <h2>How we teach</h2>
-    <div class="steps">
-      <div><span class="icon-box"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span><small>01 / Understand</small><h3>Start with a question</h3><p>Predict an outcome before reaching for a formula. Draw the situation and identify what changes and what stays constant.</p></div>
-      <div><span class="icon-box"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span><small>02 / Practise</small><h3>Use the study material</h3><p>Review a worked example in your chapter notes. Close the solution and attempt a new problem from your DPP.</p></div>
-      <div><span class="icon-box"><i class="fa-solid fa-comments" aria-hidden="true"></i></span><small>03 / Review</small><h3>Bring back a doubt</h3><p>Mark the first step you couldn’t justify. Discuss it in class and try the question again with different values.</p></div>
+
+  <section class="ref-sec ab-live-highlight" id="live-app" aria-labelledby="ab-live-title">
+    <div class="wrap ab-live-box">
+      <div class="ab-live-copy">
+        <span class="ab-live-pill"><i class="fa-solid fa-video" aria-hidden="true"></i> Highlight · Live Classes on App</span>
+        <h2 id="ab-live-title">Live Interactive Classes on the Prisanavi Classes App</h2>
+        <p>Alongside classroom teaching, we are bringing <strong>live interactive classes directly to the Prisanavi Classes mobile app</strong> so students can learn smoothly from home without missing a single topic. In every live session, teachers walk through derivations, graphs and numericals step by step while answering doubts in real time, and each lesson is backed by structured <strong>study material, chapter notes and Daily Practice Papers (DPPs)</strong> for consistent revision across Classes 9–12, UP Board, CBSE, ICSE, JEE Main and NEET.</p>
+        <div class="ab-live-actions">
+          ${available?`<a class="about-brief-btn" href="${encodeURI(config.playStore.trim())}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-play" style="margin-right:8px" aria-hidden="true"></i>Download App</a>`:`<span class="ab-coming-tag"><i class="fa-brands fa-google-play" aria-hidden="true"></i> Coming Soon on Google Play</span>`}
+          <a class="co-btn" href="contact.html#inquiry">Ask About Live Batches</a>
+        </div>
+      </div>
+      <div class="ab-live-media">${photo(3,'Student attending a live interactive Maths class online on a laptop')}</div>
     </div>
-  </section>`+live()+faqBlock();
+  </section>
+
+  <section class="ref-sec ref-alt" id="our-story">
+    <div class="wrap">
+      <div class="ref-head"><h2>Our Story</h2><p>We started with a simple vision—to make conceptual coaching clear, structured and effective for serious learners.</p></div>
+      <div class="ab-timeline">
+        <div class="ab-tl-item"><span class="ab-tl-dot" aria-hidden="true"></span><div class="ab-tl-card"><h3>A Humble Beginning</h3><p>Started with focused Physics, Chemistry and Maths batches built on strong fundamentals.</p></div></div>
+        <div class="ab-tl-item"><span class="ab-tl-dot" aria-hidden="true"></span><div class="ab-tl-card"><h3>Steady Growth</h3><p>Expanded to Classes 9–12, UP Board, CBSE, ICSE/ISC, JEE Main, NEET and crash courses.</p></div></div>
+        <div class="ab-tl-item"><span class="ab-tl-dot" aria-hidden="true"></span><div class="ab-tl-card"><h3>A Trusted Name</h3><p>20+ years of experience, 5,000+ students trained and 100+ toppers across exams.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="mission-vision">
+    <div class="wrap">
+      <div class="ref-head"><h2>Our Mission &amp; Vision</h2></div>
+      <div class="ab-mv-grid">
+        <div class="ref-card">
+          <h3><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Our Mission</h3>
+          <p>To provide structured, student-centric coaching with quality study material and DPPs that builds strong concepts, confidence and consistency for board and competitive exam success.</p>
+        </div>
+        <div class="ref-card">
+          <h3><i class="fa-solid fa-eye" aria-hidden="true"></i> Our Vision</h3>
+          <p>To be a trusted coaching institute known for conceptual clarity, accessible live classes on our app, personal attention and long-term academic excellence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="director-message">
+    <div class="wrap">
+      <div class="ref-head"><h2>Message from the Director</h2></div>
+      <div class="ab-director">
+        <div class="ab-director-img">${photo(1,'Teacher explaining Physics concepts at the chalkboard')}</div>
+        <blockquote class="ab-director-quote">
+          <p>“Our belief is simple—with the right guidance, consistent Daily Practice Papers and a supportive environment, every student can master Physics, Chemistry and Maths. We are committed to delivering quality teaching, personal attention and live learning experiences that help every learner move closer to their goals.”</p>
+          <footer>— Director, Prisanavi Classes</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="core-values">
+    <div class="wrap">
+      <div class="ref-head"><h2>Our Core Values</h2></div>
+      <div class="ref-results-grid">
+        <div class="ref-card" style="text-align:center"><h3>Excellence</h3><p>A constant pursuit of clear explanations and high academic standards.</p></div>
+        <div class="ref-card" style="text-align:center"><h3>Integrity</h3><p>Honest, transparent and student-first guidance at every step.</p></div>
+        <div class="ref-card" style="text-align:center"><h3>Personal Attention</h3><p>Understanding each student’s pace and resolving doubts closely.</p></div>
+        <div class="ref-card" style="text-align:center"><h3>Discipline</h3><p>Building consistent study habits and daily practice for lasting results.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="method">
+    <div class="wrap">
+      <div class="ref-head"><h2>Our Teaching Methodology</h2><p>A simple and effective four-step process designed for strong understanding and better exam performance.</p></div>
+      <div class="ab-method-flow">
+        <div class="ab-method-step"><h3>Concept Learning</h3><p>Clear visual explanation of every chapter and formula.</p></div>
+        <span class="ab-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        <div class="ab-method-step"><h3>Practice &amp; DPPs</h3><p>Topic-wise Daily Practice Papers and quick doubt resolution.</p></div>
+        <span class="ab-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        <div class="ab-method-step"><h3>Mock Tests</h3><p>Timed mixed sets aligned with board and entrance patterns.</p></div>
+        <span class="ab-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        <div class="ab-method-step"><h3>Performance Review</h3><p>Error analysis and targeted revision to close concept gaps.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="about-faculty">
+    <div class="wrap">
+      <div class="ref-head"><h2>Our Expert Faculty</h2><p>A team of experienced and dedicated faculty focused on concept clarity and student success.</p></div>
+      <div class="ab-fac-row">
+        <div class="ab-fac-card">${photo(3,'Mathematics Faculty teaching online') }<div><h3>Mathematics Faculty</h3><span>Algebra, Geometry &amp; Calculus</span></div></div>
+        <div class="ab-fac-card">${photo(1,'Physics Faculty explaining formulas on chalkboard') }<div><h3>Physics Faculty</h3><span>Mechanics, Optics &amp; Electricity</span></div></div>
+        <div class="ab-fac-card">${photo(11,'Chemistry Faculty explaining molecular structure') }<div><h3>Chemistry Faculty</h3><span>Physical, Organic &amp; Inorganic</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="materials">
+    <div class="wrap">
+      <div class="ref-head"><h2>Our Infrastructure &amp; Facilities</h2><p>A comfortable, well-equipped and student-friendly learning environment.</p></div>
+      <div class="ref-results-grid">
+        <div class="ref-card" style="text-align:center"><h3>Focused Classrooms</h3><p>Interactive and distraction-free learning spaces.</p></div>
+        <div class="ref-card" style="text-align:center"><h3>Study Material</h3><p>Well-structured, topic-wise chapter notes and examples.</p></div>
+        <div class="ref-card" style="text-align:center"><h3>Daily Practice Papers</h3><p>Focused DPP sets linked directly to each lesson.</p></div>
+        <div class="ref-card" style="text-align:center"><h3>Doubt Support</h3><p>Dedicated doubt resolution in class and live sessions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="why-choose-about">
+    <div class="wrap">
+      <div class="ref-head"><h2>Why Choose Us?</h2></div>
+      <div class="ab-checks-grid">
+        <ul class="ab-check-list">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Experienced and dedicated PCM faculty</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Structured UP Board, CBSE &amp; ICSE/ISC courses</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Live interactive classes on the Prisanavi Classes app</li>
+        </ul>
+        <ul class="ab-check-list">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Personal attention and regular doubt support</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Quality study material and Daily Practice Papers (DPPs)</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Disciplined, motivating and student-friendly atmosphere</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-cta-band">
+    <div class="wrap">
+      <h2>Join Our Learning Community</h2>
+      <p>Be a part of Prisanavi Classes and take a confident step towards your board and entrance exam goals.</p>
+      <div class="ab-cta-actions">
+        <a class="ab-cta-light" href="courses.html">Explore Courses</a>
+        <a class="ab-cta-outline" href="contact.html#admission">Apply for Admission</a>
+      </div>
+    </div>
+  </section>`;
 }
 
 function gallery(){
@@ -939,7 +1054,7 @@ function expandPages(){
     }
   }
 
-  if(page === 1) $('#live').insertAdjacentHTML('afterend',aboutMore());
+  if(page === 1) return;
 
   if(page === 2){
     $('.catalog').insertAdjacentHTML('afterend',compareCourses());

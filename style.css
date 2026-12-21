@@ -2142,3 +2142,285 @@ img,svg,iframe,video{max-width:100%}
   .ref-result-card{padding:18px 12px}
   .ref-faq-box details{padding-inline:14px}
 }
+
+/* === About Us Full Reference Layout === */
+.ab-banner{
+  background:linear-gradient(135deg,#072347 0%,#0b3261 100%);
+  color:#fff;
+  text-align:center;
+  padding:clamp(48px,5.5vw,76px) 0;
+}
+.ab-banner h1{color:#fff;font-size:clamp(34px,4.2vw,52px);font-weight:840;margin-bottom:8px}
+.ab-crumb{font-size:14px;font-weight:600;color:#cbd5e1;margin-bottom:12px}
+.ab-crumb a{color:#fff;text-decoration:underline}
+.ab-crumb span{margin-inline:6px;opacity:.65}
+.ab-banner p{color:#dce7f3;max-width:640px;margin:0 auto;font-size:clamp(15px,1.2vw,17.5px)}
+
+.ab-who-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(28px,4.5vw,56px);
+  align-items:center;
+}
+.ab-who-media{
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid #cbd5e1;
+  box-shadow:0 12px 26px rgba(7,35,71,.08);
+}
+.ab-who-media img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:0}
+.ab-who-copy h2{color:#072347;font-size:clamp(26px,3vw,36px);font-weight:830;margin-bottom:12px}
+.ab-who-copy p{color:#334155;font-size:16px;line-height:1.62;margin:0 0 16px}
+.ab-square-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ab-square-list li{
+  position:relative;
+  padding-left:20px;
+  font-size:15px;
+  font-weight:600;
+  color:#1e293b;
+}
+.ab-square-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:9px;
+  width:8px;
+  height:8px;
+  background:#072347;
+  border-radius:2px;
+}
+
+.ab-stats-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  text-align:center;
+  align-items:center;
+}
+
+/* Highlighted Live Classes on App Band */
+.ab-live-highlight{
+  background:linear-gradient(135deg,#edf7f2 0%,#f4f8fc 100%);
+  border-bottom:1px solid #d7e3dd;
+}
+.ab-live-box{
+  background:#ffffff;
+  border:2px solid var(--green);
+  border-radius:18px;
+  padding:clamp(24px,3.2vw,42px);
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(24px,4vw,46px);
+  align-items:center;
+  box-shadow:0 16px 38px rgba(7,118,83,.11);
+}
+.ab-live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--gold-soft);
+  border:1px solid #f0cb6e;
+  color:#5c3d06;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:6px 14px;
+  border-radius:999px;
+  margin-bottom:14px;
+}
+.ab-live-copy h2{color:#072347;font-size:clamp(24px,2.7vw,34px);font-weight:830;margin-bottom:12px}
+.ab-live-copy p{color:#334155;font-size:15.5px;line-height:1.68;margin:0 0 22px}
+.ab-live-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.ab-coming-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#072347;
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  padding:11px 20px;
+  border-radius:8px;
+}
+.ab-live-media{
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 12px 26px rgba(7,35,71,.12);
+}
+.ab-live-media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:0}
+
+/* Our Story Timeline */
+.ab-timeline{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  position:relative;
+  padding-top:26px;
+}
+.ab-timeline::before{
+  content:"";
+  position:absolute;
+  top:9px;
+  left:10%;
+  right:10%;
+  height:2.5px;
+  background:#072347;
+}
+.ab-tl-item{position:relative;display:flex;flex-direction:column;align-items:center}
+.ab-tl-dot{
+  position:absolute;
+  top:-26px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  border:4px solid #072347;
+  z-index:1;
+}
+.ab-tl-card{
+  background:#fff;
+  border:1.5px solid #cbd5e1;
+  border-radius:12px;
+  padding:20px 18px;
+  text-align:center;
+  width:100%;
+  height:100%;
+}
+.ab-tl-card h3{color:#072347;font-size:17.5px;font-weight:800;margin-bottom:6px}
+.ab-tl-card p{color:#475569;font-size:14px;margin:0;line-height:1.5}
+
+/* Mission & Vision */
+.ab-mv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+
+/* Director Message */
+.ab-director{
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:clamp(22px,3.5vw,42px);
+  align-items:center;
+  background:#fff;
+  border:1.5px solid #cbd5e1;
+  border-radius:14px;
+  padding:clamp(22px,3vw,34px);
+}
+.ab-director-img{border-radius:12px;overflow:hidden;border:1.5px solid #cbd5e1;aspect-ratio:1}
+.ab-director-img img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:0}
+.ab-director-quote{margin:0;border-left:4px solid #072347;padding-left:22px}
+.ab-director-quote p{color:#1e293b;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.68;margin:0 0 14px}
+.ab-director-quote footer{background:none;border:none;padding:0;color:#072347;font-weight:800;font-size:15px}
+
+/* Teaching Methodology Flow */
+.ab-method-flow{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  gap:10px;
+}
+.ab-method-step{
+  flex:1;
+  background:#fff;
+  border:1.5px solid #cbd5e1;
+  border-radius:12px;
+  padding:20px 16px;
+  text-align:center;
+}
+.ab-method-step h3{color:#072347;font-size:16.5px;font-weight:800;margin-bottom:6px}
+.ab-method-step p{color:#475569;font-size:13.5px;margin:0;line-height:1.45}
+.ab-arrow{
+  display:grid;
+  place-items:center;
+  color:#072347;
+  font-size:18px;
+  flex:none;
+}
+
+/* About Faculty Horizontal Cards */
+.ab-fac-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ab-fac-card{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:#fff;
+  border:1.5px solid #cbd5e1;
+  border-radius:12px;
+  padding:14px;
+}
+.ab-fac-card img{
+  width:76px;
+  height:76px;
+  min-width:76px;
+  border-radius:10px;
+  object-fit:cover;
+  object-position:center top;
+}
+.ab-fac-card h3{color:#072347;font-size:17px;font-weight:800;margin-bottom:3px}
+.ab-fac-card span{color:#475569;font-size:13.5px}
+
+/* Why Choose Us Checkmarks */
+.ab-checks-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px 40px;
+  max-width:920px;
+  margin-inline:auto;
+}
+.ab-check-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ab-check-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:15.5px;
+  font-weight:600;
+  color:#1e293b;
+}
+.ab-check-list i{color:#072347;margin-top:4px;font-size:14px}
+
+/* Join Community Band */
+.ab-cta-band{
+  margin-block:0;
+  background:linear-gradient(135deg,#072347 0%,#0b3261 100%);
+  color:#fff;
+  text-align:center;
+  padding:clamp(46px,5.2vw,68px) 6%;
+}
+.ab-cta-band h2{color:#fff;font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.ab-cta-band p{color:#dce7f3;max-width:560px;margin:0 auto 24px;font-size:16px}
+.ab-cta-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px}
+.ab-cta-light{
+  background:#fff;
+  color:#072347;
+  padding:12px 26px;
+  border-radius:8px;
+  font-weight:750;
+  font-size:15px;
+  transition:transform .16s ease,background .16s ease;
+}
+.ab-cta-light:hover{background:var(--gold);color:var(--ink);transform:translateY(-1px)}
+.ab-cta-outline{
+  border:1.5px solid #fff;
+  color:#fff;
+  padding:12px 26px;
+  border-radius:8px;
+  font-weight:750;
+  font-size:15px;
+  transition:background .16s ease,color .16s ease;
+}
+.ab-cta-outline:hover{background:#fff;color:#072347}
+
+@media(max-width:960px){
+  .ab-who-grid,.ab-live-box,.ab-mv-grid,.ab-fac-row{grid-template-columns:1fr}
+  .ab-stats-row{grid-template-columns:repeat(2,1fr);row-gap:16px}
+  .ab-stats-row .stat-item:nth-child(3)::before{display:none}
+  .ab-timeline{grid-template-columns:1fr;padding-top:0;gap:14px}
+  .ab-timeline::before,.ab-tl-dot{display:none}
+  .ab-director{grid-template-columns:1fr;text-align:center}
+  .ab-director-img{max-width:200px;margin-inline:auto}
+  .ab-director-quote{border-left:none;border-top:3px solid #072347;padding:18px 0 0}
+  .ab-method-flow{flex-direction:column}
+  .ab-arrow{transform:rotate(90deg);padding:4px 0}
+  .ab-checks-grid{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:520px){
+  .ab-stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-cta-actions a{width:100%;max-width:280px}
+}
