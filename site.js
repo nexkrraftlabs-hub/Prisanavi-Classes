@@ -419,6 +419,23 @@ function home(){
       <div class="stat-item"><strong>20+</strong><span>Years of Experience</span></div>
     </div>
   </section>
+  <section class="about-brief" aria-labelledby="about-brief-title">
+    <div class="wrap about-brief-grid">
+      <div class="about-brief-media">
+        ${photo(10,'Prisanavi Classes sunlit classroom with calculus and geometry on the board')}
+      </div>
+      <div class="about-brief-copy">
+        <h2 id="about-brief-title">About Our Coaching</h2>
+        <p>We teach Physics, Chemistry and Maths to Classes 9, 10, 11, 12, IIT-JEE and NEET students—combining conceptual clarity, study material, DPPs and live classes on our app.</p>
+        <ul class="about-brief-list">
+          <li>Physics, Chemistry &amp; Maths for Classes 9, 10, 11 &amp; 12</li>
+          <li>Dedicated IIT-JEE &amp; NEET preparation with structured courses</li>
+          <li>Live interactive classes also available on the Prisanavi Classes app</li>
+        </ul>
+        <a class="about-brief-btn" href="about.html">Know More</a>
+      </div>
+    </div>
+  </section>
   ${catalog(true)}
   <section class="wrap latest">${heading('Latest Stories & Study Guides',button('blog.html','Read more articles','outline','fa-solid fa-newspaper'))}<div class="stories">${stories.slice(0,4).map(story).join('')}</div></section>
   ${highlightsShowcase()}

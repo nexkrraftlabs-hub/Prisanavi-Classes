@@ -1716,3 +1716,77 @@ img,svg,iframe,video{max-width:100%}
   .stat-item strong{font-size:clamp(22px,6.4vw,28px)}
   .stat-item span{font-size:11.5px;line-height:1.25}
 }
+
+/* === About Our Coaching Split (Below Stats Strip) === */
+.about-brief{
+  margin-block:0;
+  padding-block:clamp(48px,5.5vw,76px);
+  background:#ffffff;
+  border-bottom:1px solid #e6efea;
+}
+.about-brief-grid{
+  display:grid;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:clamp(28px,4.5vw,58px);
+  align-items:center;
+}
+.about-brief-media{
+  border-radius:14px;
+  overflow:hidden;
+  border:1.5px solid #cbd5e1;
+  box-shadow:0 12px 28px rgba(7,35,71,.08);
+  background:#f8fafc;
+}
+.about-brief-media img{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  border-radius:0;
+  display:block;
+}
+.about-brief-copy h2{
+  color:#072347;
+  font-size:clamp(28px,3.1vw,40px);
+  font-weight:830;
+  letter-spacing:-.035em;
+  margin-bottom:12px;
+}
+.about-brief-copy>p{
+  color:#334155;
+  font-size:clamp(15px,1.2vw,17px);
+  line-height:1.58;
+  margin:0 0 18px;
+}
+.about-brief-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 24px;
+  border-top:1px solid #d7e0ea;
+}
+.about-brief-list li{
+  padding:12px 0;
+  border-bottom:1px solid #d7e0ea;
+  font-size:15px;
+  font-weight:600;
+  color:#1e293b;
+}
+.about-brief-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 28px;
+  border-radius:8px;
+  background:#072347;
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  transition:background .18s ease,transform .18s ease;
+}
+.about-brief-btn:hover{
+  background:var(--green);
+  color:#fff;
+  transform:translateY(-1px);
+}
+@media(max-width:860px){
+  .about-brief-grid{grid-template-columns:1fr;gap:24px}
+}
