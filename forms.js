@@ -142,7 +142,7 @@ $('#main').innerHTML = [
   contact
 ][page]();
 
-if(page === 0 || page === 2) setupCourses();
+if(page === 2) setupCourses();
 
 if(page === 3){
   bindFilters(name => {

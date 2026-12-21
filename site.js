@@ -356,6 +356,206 @@ function studyCheck(){
   </div></section>`;
 }
 
+function homeExtraSections(){
+  const ready = /^[1-9]\d{7,14}$/.test((config.whatsapp || '').replace(/\D/g, ''));
+  const addr = (config.address || '').trim();
+  const timings = (config.timings || '').trim();
+  const landmark = (config.landmark || '').trim();
+
+  return `
+  <section class="ref-sec ref-alt" id="why-us" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="why-title">Why Choose Us</h2><p>A trusted choice for focused, effective and result-oriented preparation.</p></div>
+      <div class="ref-grid-3">
+        <div class="ref-card"><h3><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Expert Faculty</h3><p>Learn from dedicated teachers who explain every concept visually and step by step.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-award" aria-hidden="true"></i> 20+ Years Experience</h3><p>Over two decades of guiding 5,000+ students and 100+ toppers across boards and entrance exams.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Structured Learning</h3><p>Well-planned chapter sequence aligned with UP Board, CBSE and ICSE / ISC textbooks.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-user-check" aria-hidden="true"></i> Personal Attention</h3><p>Dedicated doubt support so every student fixes the exact step where they got stuck.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Regular Practice (DPPs)</h3><p>Daily Practice Papers, chapter notes and timed mixed sets for exam readiness.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-video" aria-hidden="true"></i> Live Classes on App</h3><p>Interactive live classes, study material and revision updates on our forthcoming app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="faculty" aria-labelledby="faculty-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="faculty-title">Our Expert Faculty</h2><p>A dedicated team of subject educators committed to conceptual clarity.</p></div>
+      <div class="ref-faculty-grid">
+        <div class="ref-faculty-card">
+          <div class="ref-faculty-img">${photo(1,'Physics Faculty explaining motion and mechanics on the board')}</div>
+          <h3>Physics Faculty</h3>
+          <span>Mechanics, Optics, Electricity &amp; Crash Courses</span>
+        </div>
+        <div class="ref-faculty-card">
+          <div class="ref-faculty-img">${photo(11,'Chemistry Faculty explaining molecular structure on the whiteboard')}</div>
+          <h3>Chemistry Faculty</h3>
+          <span>Physical, Organic &amp; Inorganic Chemistry</span>
+        </div>
+        <div class="ref-faculty-card">
+          <div class="ref-faculty-img">${photo(3,'Mathematics Faculty teaching calculus in a live class')}</div>
+          <h3>Mathematics Faculty</h3>
+          <span>Algebra, Geometry, Trigonometry &amp; Calculus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="results-title">Our Toppers &amp; Results</h2><p>Consistent academic focus and strong performances across school and entrance exams.</p></div>
+      <div class="ref-results-grid">
+        <div class="ref-result-card"><strong>5,000+</strong><span>Students Trained</span></div>
+        <div class="ref-result-card"><strong>100+</strong><span>Toppers &amp; Merit Holders</span></div>
+        <div class="ref-result-card"><strong>20+ Yrs</strong><span>Teaching Experience</span></div>
+        <div class="ref-result-card"><strong>9–12</strong><span>Boards, JEE &amp; NEET</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="batches" aria-labelledby="batches-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="batches-title">Upcoming Batches</h2><p>Choose your class or target exam and request the latest start date and timings.</p></div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Course / Batch</th>
+              <th>Class / Exam</th>
+              <th>Subjects</th>
+              <th>Mode</th>
+              <th>Timings</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Foundation Batch</strong></td><td>Classes 9 &amp; 10</td><td>Science (P/C) &amp; Maths</td><td>Live / Offline</td><td>Ask via form</td><td><a class="ref-enroll-btn" href="contact.html?course=3#admission">Enroll Now</a></td></tr>
+            <tr><td><strong>Board Booster</strong></td><td>Classes 11 &amp; 12</td><td>Physics, Chemistry &amp; Maths</td><td>Live / Offline</td><td>Ask via form</td><td><a class="ref-enroll-btn" href="contact.html?course=6#admission">Enroll Now</a></td></tr>
+            <tr><td><strong>JEE Main Crash</strong></td><td>JEE Aspirants</td><td>Physics, Chemistry &amp; Maths</td><td>Live / App</td><td>Ask via form</td><td><a class="ref-enroll-btn" href="contact.html?course=0#admission">Enroll Now</a></td></tr>
+            <tr><td><strong>NEET Crash Course</strong></td><td>NEET Aspirants</td><td>Physics &amp; Chemistry</td><td>Live / App</td><td>Ask via form</td><td><a class="ref-enroll-btn" href="contact.html?course=1#admission">Enroll Now</a></td></tr>
+            <tr><td><strong>Physics Crash</strong></td><td>Classes 11 &amp; 12</td><td>Complete Physics Revision</td><td>Live / App</td><td>Ask via form</td><td><a class="ref-enroll-btn" href="contact.html?course=2#admission">Enroll Now</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="home-gallery" aria-labelledby="hg-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="hg-title">Coaching Gallery</h2><p>A glimpse of classrooms, live lessons, study material and collaborative learning.</p></div>
+      <div class="ref-gallery-grid">
+        <button type="button" class="ref-gal-item" data-image="10" aria-label="View classroom photo">${photo(10,'Sunlit classroom with chalkboard graphs')}</button>
+        <button type="button" class="ref-gal-item" data-image="12" aria-label="View students studying Maths">${photo(12,'Students solving Maths problems together')}</button>
+        <button type="button" class="ref-gal-item" data-image="9" aria-label="View study material and DPPs">${photo(9,'Study material booklets and Daily Practice Papers')}</button>
+        <button type="button" class="ref-gal-item" data-image="8" aria-label="View chemistry study setup">${photo(8,'Chemistry lab glassware and molecular model')}</button>
+      </div>
+      <div class="ref-center-cta"><a class="co-btn" href="gallery.html">View Full Gallery <i class="fa-solid fa-arrow-right" style="margin-left:6px" aria-hidden="true"></i></a></div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="testimonials" aria-labelledby="test-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="test-title">Student &amp; Parent Feedback</h2><p>What students and families value most about our teaching approach.</p></div>
+      <div class="ref-test-grid">
+        <blockquote class="ref-quote">
+          <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+          <p>Visual explanations and Daily Practice Papers made Physics and Maths much clearer before board exams. Solving doubts right in class helped build real confidence.</p>
+          <footer>— Student, Class 12 PCM</footer>
+        </blockquote>
+        <blockquote class="ref-quote">
+          <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+          <p>A disciplined, supportive environment with regular practice and clear guidance across UP Board, CBSE and competitive exam preparation.</p>
+          <footer>— Parent</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="home-enquiry" aria-labelledby="he-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="he-title">Admission Enquiry</h2><p>Interested in joining Prisanavi Classes? Share your details to request batch info.</p></div>
+      <form class="ref-enquiry-form" id="home-enq-form" novalidate>
+        <div class="ref-enq-row">
+          <label>Name <span class="req">*</span><input class="form-control" name="Name" required minlength="2" maxlength="70" placeholder="Enter your name" autocomplete="name"></label>
+          <label>Mobile <span class="req">*</span><input class="form-control" name="Mobile" required type="tel" maxlength="16" placeholder="10-digit mobile number" autocomplete="tel"></label>
+          <label>Class / Board<select class="form-select" name="Class"><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option><option value="JEE / NEET">JEE / NEET</option></select></label>
+          <label>Course <span class="req">*</span><select class="form-select" name="Course" required><option value="">Select Course</option>${courses.map(([t])=>`<option>${t}</option>`).join('')}</select></label>
+        </div>
+        <div class="ref-enq-actions">
+          <button type="submit" class="about-brief-btn">Submit Enquiry</button>
+        </div>
+        <p class="ref-enq-note" id="home-enq-status" role="status">${ready
+          ? 'Submitting opens your validated inquiry draft in WhatsApp so you can review and press Send.'
+          : 'Setup needed — configure the institute WhatsApp number in config.js to route inquiries.'}</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="announcements" aria-labelledby="ann-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="ann-title">Latest News &amp; Announcements</h2><p>Stay updated with new batches, study resources and app launch updates.</p></div>
+      <div class="ref-grid-3">
+        <div class="ref-card">
+          <small><i class="fa-brands fa-google-play" aria-hidden="true"></i> App Update</small>
+          <h3>Prisanavi App Coming Soon</h3>
+          <p>Live classes, chapter notes and Daily Practice Papers will soon be available on Google Play Store.</p>
+        </div>
+        <div class="ref-card">
+          <small><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Admissions</small>
+          <h3>Admissions Open</h3>
+          <p>Enquiry is open for Classes 9–12, UP Board, CBSE, ICSE/ISC, JEE Main, NEET and Physics crash courses.</p>
+        </div>
+        <div class="ref-card">
+          <small><i class="fa-solid fa-book-open" aria-hidden="true"></i> Resources</small>
+          <h3>New Study Guides on Blog</h3>
+          <p>Read step-by-step worked examples in Physics, Chemistry and Maths to sharpen revision habits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="home-faq" aria-labelledby="hf-title">
+    <div class="wrap ref-faq-wrap">
+      <div class="ref-head"><h2 id="hf-title">Frequently Asked Questions</h2><p>Quick answers to common questions about classes, subjects and admissions.</p></div>
+      <div class="ref-faq-box">
+        ${questions(Object.values(answers).map(group=>group[0]))}
+      </div>
+      <div class="ref-center-cta"><a class="co-btn" href="faq.html">View All FAQs</a></div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="home-location" aria-labelledby="hl-loc-title">
+    <div class="wrap">
+      <div class="ref-head"><h2 id="hl-loc-title">Contact &amp; Location</h2><p>Use the forms for inquiries or visit our institute once location details are configured.</p></div>
+      <div class="location-grid">
+        <div class="location-card">
+          <div class="loc-row">
+            <small><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Institute Address</small>
+            <p class="${addr?'':'is-empty'}">${addr || 'Setup needed — add institute address in config.js.'}</p>
+          </div>
+          <div class="loc-row">
+            <small><i class="fa-solid fa-signs-post" aria-hidden="true"></i> Landmark / Directions</small>
+            <p class="${landmark?'':'is-empty'}">${landmark || 'Optional — add landmark in config.js.'}</p>
+          </div>
+          <div class="loc-row">
+            <small><i class="fa-solid fa-clock" aria-hidden="true"></i> Timings</small>
+            <p class="${timings?'':'is-empty'}">${timings || 'Optional — add class/office hours in config.js.'}</p>
+          </div>
+          <a class="about-brief-btn" href="contact.html#admission" style="align-self:flex-start">Open Full Contact &amp; Admission Page</a>
+        </div>
+        <div class="map-card">
+          ${addr
+            ? `<iframe title="Prisanavi Classes location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&amp;output=embed"></iframe>`
+            : `<div class="mapempty"><div class="mapempty-inner">
+                <div class="mapempty-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot" style="color:var(--green)"></i></div>
+                <h3>Map setup needed</h3>
+                <p>Google Maps will display here automatically once the address is added to <code>config.js</code>.</p>
+              </div></div>`}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 // Page Builders
 function home(){
   const available=/^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+/.test((config.playStore||'').trim());
@@ -461,37 +661,7 @@ function home(){
       </div>
     </div>
   </section>
-  ${catalog(true)}
-  <section class="wrap latest">${heading('Latest Stories & Study Guides',button('blog.html','Read more articles','outline','fa-solid fa-newspaper'))}<div class="stories">${stories.slice(0,4).map(story).join('')}</div></section>
-  ${highlightsShowcase()}
-  ${pillarsBand()}
-  ${live()}
-  <section class="band band-soft"><div class="wrap app-showcase">
-    <div>
-      <small><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Forthcoming App</small>
-      <h2>Prisanavi Classes on your phone</h2>
-      <p>We are preparing the Prisanavi Classes mobile app to bring live classes, chapter study material and Daily Practice Papers together in one place. Use the inquiry or admission form anytime—you do not need the app to apply.</p>
-      <ul class="tick-list" style="margin-bottom:24px">
-        <li>Organised access to notes and worked examples</li>
-        <li>Daily Practice Papers linked to each lesson</li>
-        <li>Live lesson updates for enrolled batches</li>
-      </ul>
-      ${playBadge()}
-    </div>
-    <div class="phone-frame" aria-hidden="true">
-      <div class="phone-screen">
-        <div class="phone-notch"></div>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
-          <img src="assets/book.svg" alt="" style="width:28px;height:28px;border-radius:0">
-          <strong style="font-size:15px">Prisanavi <span style="color:var(--green)">Classes</span></strong>
-        </div>
-        <div class="phone-card"><strong><i class="fa-solid fa-video" style="color:var(--green);margin-right:6px"></i>Live Class Schedule</strong><span>Physics · Kinematics &amp; Graphs</span></div>
-        <div class="phone-card"><strong><i class="fa-solid fa-book" style="color:var(--green);margin-right:6px"></i>Study Material</strong><span>Chapter notes &amp; formula sheets</span></div>
-        <div class="phone-card"><strong><i class="fa-solid fa-clipboard-check" style="color:var(--green);margin-right:6px"></i>Daily Practice Paper</strong><span>Focused mixed revision set</span></div>
-        <span class="phone-pill"><i class="fa-brands fa-google-play"></i> Coming soon on Play Store</span>
-      </div>
-    </div>
-  </div></section>`;
+  ${homeExtraSections()}`;
 }
 
 function about(){
@@ -740,34 +910,33 @@ function expandPages(){
   const append = html => $('#main').insertAdjacentHTML('beforeend',html);
 
   if(page === 0){
-    $('.latest').insertAdjacentHTML('beforebegin', featureRows('Study pathways','Where are you starting?',[
-      ['Classes 9 & 10','Connect school Science with Maths. Start with a graph, a balanced equation or a short algebra problem, then practise writing the reasoning clearly.',button('courses.html','Explore Classes 9–10','soft-btn'),'fa-solid fa-seedling'],
-      ['Classes 11 & 12','Develop a method for multi-step questions. Work through examples in mechanics, chemical calculations and functions before attempting a mixed set.',button('courses.html','Explore Classes 11–12','soft-btn'),'fa-solid fa-atom'],
-      ['JEE Main & NEET','Review Physics and Chemistry for either exam. Include Maths for JEE Main and plan Biology separately for NEET.',button('courses.html','Explore Crash Courses','soft-btn'),'fa-solid fa-rocket']
-    ],true));
-    append(studyCheck()+faqBlock());
-    $$('.problem').forEach(box=>{
-      const options = [...box.querySelectorAll('button')];
-      const out = box.querySelector('output');
-      options.forEach((option,i)=>option.onclick=()=>{
-        options.forEach(b=>b.setAttribute('aria-pressed',b===option));
-        const ok = +box.dataset.answer === i;
-        out.textContent = ok ? 'Correct! Great work.' : 'Not quite — check the worked hint below.';
-        out.className = ok ? 'is-ok' : 'is-try';
-        box.querySelector('p').hidden = false;
-      });
-    });
-    $$('[data-hl]').forEach(dot=>dot.onclick=()=>{
-      const idx = Number(dot.dataset.hl);
-      const [imgIdx,title,sub,headingText,desc] = highlightItems[idx];
-      $('#hl-icon').innerHTML = photo(imgIdx,title);
-      $('#hl-title').textContent = title;
-      $('#hl-sub').textContent = sub;
-      $('#hl-heading').textContent = headingText;
-      $('#hl-desc').textContent = desc;
-      $$('[data-hl]').forEach(b=>b.setAttribute('aria-pressed',b===dot));
-    });
     setupHeroCurveSlider();
+    const enqForm = $('#home-enq-form');
+    if(enqForm){
+      const statusEl = $('#home-enq-status');
+      const waDigits = (config.whatsapp || '').replace(/\D/g, '');
+      const waReady = /^[1-9]\d{7,14}$/.test(waDigits);
+      const validateEnq = () => {
+        const {Name, Mobile} = enqForm.elements;
+        Name.setCustomValidity(/\p{L}/u.test(Name.value) && Name.value.trim().length >= 2 ? '' : 'Please enter your name.');
+        Mobile.setCustomValidity(/^(?:\+?91)?[6-9]\d{9}$/.test(Mobile.value.replace(/[\s-]/g,'')) ? '' : 'Enter a valid 10-digit Indian mobile number.');
+      };
+      enqForm.oninput = validateEnq;
+      enqForm.onsubmit = e => {
+        e.preventDefault();
+        validateEnq();
+        enqForm.classList.add('was-validated');
+        if(!enqForm.reportValidity()) return;
+        if(!waReady){
+          statusEl.textContent = 'Form validated, but nothing was sent. Setup needed — add the institute WhatsApp number in config.js.';
+          return;
+        }
+        const lines = ['Admission Enquiry — Prisanavi Classes'];
+        for(const [k,v] of new FormData(enqForm)) if(v.trim()) lines.push(`${k}: ${v.trim()}`);
+        window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener,noreferrer');
+        statusEl.textContent = 'Draft opened in WhatsApp. Press Send there to complete your enquiry.';
+      };
+    }
   }
 
   if(page === 1) $('#live').insertAdjacentHTML('afterend',aboutMore());
