@@ -35,10 +35,13 @@ function uProgramCards(group){
   }).join('');
 }
 
+const uBatchArt = {'Foundation Batch':3,'Board Booster':8,'JEE Main Crash Course':0,'NEET Crash Course':1,'Physics Crash Course':2};
+
 function uBatchCards(filter){
   return uBatches.filter(b => filter === 'All' || b[0] === filter).map(([cat,mode,title,desc,course]) => `
     <a class="u-event" href="${course===null?'#home-enquiry':`contact.html?course=${course}#admission`}">
       <span class="u-event-top"><span>${mode}</span><span class="u-tag">${cat}</span></span>
+      <span class="u-event-art">${courseArt(uBatchArt[title] ?? 10)}</span>
       <h3>${title}</h3>
       <p>${desc}</p>
       <span class="u-circle">${uArrow}</span>

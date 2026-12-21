@@ -191,7 +191,7 @@ const feedbackFacts = [
   ['3 Boards','UP Board, CBSE and ICSE/ISC preparation']
 ];
 
-// Line illustrations for each course card (index matches `courses`).
+// Line illustrations for each course card (index matches `courses`); 10 = app notice.
 const courseArtSvg = [
   '<circle class="f" cx="44" cy="38" r="28"/><circle class="s" cx="44" cy="38" r="22"/><circle class="s" cx="44" cy="38" r="13"/><circle class="d" cx="44" cy="38" r="4"/><path class="t" d="M86 8 L48 35"/><path class="t" d="M86 8 l-10 1.5 M86 8 l-1.5 10"/><path class="t" d="M79 11 l3.5 5 M74 14.5 l3.5 5"/>',
   '<circle class="f" cx="48" cy="38" r="28"/><path class="s" d="M30 10 v16 a12 12 0 0 0 24 0 V10"/><path class="s" d="M26 10 h7 M51 10 h7"/><path class="s" d="M42 38 v10 a12 12 0 0 0 24 0 v-6"/><circle class="s" cx="66" cy="36" r="6"/><circle class="d" cx="66" cy="36" r="2"/><path class="t" d="M6 62 h14 l4 -8 l5 14 l4 -10 l3 4 h14"/>',
@@ -202,6 +202,16 @@ const courseArtSvg = [
   '<circle class="f" cx="48" cy="38" r="28"/><path class="s" d="M12 64 H88 M18 68 V8"/><path class="s" d="M20 60 C38 58 44 20 84 12"/><path class="t" d="M24 66 L76 16"/><circle class="d" cx="49" cy="40" r="3.6"/>',
   '<circle class="f" cx="46" cy="38" r="28"/><rect class="s" x="22" y="10" width="40" height="54" rx="4"/><path class="s" d="M30 24 H54 M30 33 H54 M30 42 H46"/><path class="s" d="M22 18 h-5 M22 29 h-5 M22 40 h-5 M22 51 h-5"/><path class="t" d="M74 12 L84 16 L68 60 L61 64 L58 57 Z"/><path class="t" d="M58 57 l9 4 M71 19 l10 4"/>',
   '<circle class="f" cx="48" cy="40" r="28"/><rect class="s" x="16" y="50" width="62" height="12" rx="2"/><rect class="t" x="24" y="36" width="54" height="12" rx="2"/><rect class="s" x="20" y="22" width="50" height="12" rx="2"/><path class="s" d="M27 50 v12 M30 22 v12"/><path class="t" d="M67 36 v12"/><path class="d" d="M62 8 l3 6 6.5 1 -4.8 4.6 1.2 6.4 -5.9 -3.1 -5.9 3.1 1.2 -6.4 -4.8 -4.6 6.5 -1z"/>',
-  '<circle class="f" cx="42" cy="40" r="28"/><path class="s" d="M34 10 H50 M38 10 V28 L22 58 a4 4 0 0 0 3.6 6 H56.4 a4 4 0 0 0 3.6 -6 L46 28 V10"/><path class="t" d="M28 48 H56"/><circle class="s" cx="38" cy="55" r="2.6"/><circle class="s" cx="48" cy="57" r="1.8"/><circle class="t" cx="78" cy="18" r="5"/><circle class="s" cx="87" cy="35" r="4"/><circle class="s" cx="69" cy="33" r="3.6"/><path class="s" d="M80.5 23 L85 31 M75.5 22.5 L71.5 29.8"/>'
+  '<circle class="f" cx="42" cy="40" r="28"/><path class="s" d="M34 10 H50 M38 10 V28 L22 58 a4 4 0 0 0 3.6 6 H56.4 a4 4 0 0 0 3.6 -6 L46 28 V10"/><path class="t" d="M28 48 H56"/><circle class="s" cx="38" cy="55" r="2.6"/><circle class="s" cx="48" cy="57" r="1.8"/><circle class="t" cx="78" cy="18" r="5"/><circle class="s" cx="87" cy="35" r="4"/><circle class="s" cx="69" cy="33" r="3.6"/><path class="s" d="M80.5 23 L85 31 M75.5 22.5 L71.5 29.8"/>',
+  '<circle class="f" cx="46" cy="38" r="28"/><rect class="s" x="28" y="6" width="32" height="60" rx="6"/><path class="s" d="M40 12 H48"/><circle class="d" cx="44" cy="58" r="2.4"/><path class="t" d="M36 26 l6 5 -6 5 Z"/><path class="s" d="M36 44 H52 M36 49 H47"/><path class="t" d="M70 14 a7 7 0 0 1 14 0 v6 l3 4 H67 l3 -4 Z"/><path class="t" d="M74.5 27 a3 3 0 0 0 5 0"/><path class="s" d="M86 8 l4 -3 M88 14 h5"/>'
 ];
 const courseArt = i => courseArtSvg[i] ? `<svg class="course-art" viewBox="0 0 96 72" aria-hidden="true" focusable="false">${courseArtSvg[i]}</svg>` : '';
+
+// Campus photos for the blog's "Where JEE & NEET can take you" section (location verified on Unsplash).
+const goalCampuses = [
+  ['1729395736788-37509a61fd49','IIT Delhi','Hauz Khas, New Delhi','JEE Advanced'],
+  ['1695204651916-a300caba0d7e','IIT Roorkee','James Thomason Building, Uttarakhand','JEE Advanced'],
+  ['1758939557815-2953e83c46a5','AIIMS Bhubaneswar','Odisha','NEET'],
+  ['1660404467580-596376d681dc','IIT Ropar','Rupnagar, Punjab','JEE Advanced'],
+  ['1683792337566-e305745c15ee','SGPGI','Lucknow, Uttar Pradesh','Medical']
+];

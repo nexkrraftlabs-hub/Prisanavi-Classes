@@ -1090,7 +1090,19 @@ function blog(){
     <small><i class="fa-solid fa-star" aria-hidden="true"></i> Featured reading</small>
     <h2>Editor’s picks</h2>
     <div class="stories">${stories.slice(0,4).map(story).join('')}</div>
-  </section>`;
+  </section>
+  <section class="u-goals" aria-labelledby="goals-title"><div class="wrap">
+    <div class="u-goals-head">
+      <div><small><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Dream campuses</small>
+      <h2 id="goals-title">Where JEE &amp; NEET can take you</h2></div>
+      <p>A good JEE rank opens the doors of the IITs, and NEET is the route into India’s medical institutes. Here are a few of the campuses our students work towards.</p>
+    </div>
+    <div class="u-goals-grid">${goalCampuses.map(([id,name,place,exam],i)=>`<figure class="u-goal${i===0?' u-goal-lg':''}">
+      <img loading="lazy" decoding="async" src="${unsplash(id)}&w=1000" srcset="${[640,1000,1600].map(w=>`${unsplash(id)}&w=${w} ${w}w`).join(', ')}" sizes="(max-width:700px) 100vw, ${i===0?60:35}vw" alt="${name} campus, ${place}">
+      <figcaption><span class="u-goal-exam">${exam}</span><strong>${name}</strong><span>${place}</span></figcaption>
+    </figure>`).join('')}</div>
+    <p class="u-goals-note">Campus photos are shown for inspiration only. Prisanavi Classes is not affiliated with these institutes.</p>
+  </div></section>`;
 }
 
 function faq(){
