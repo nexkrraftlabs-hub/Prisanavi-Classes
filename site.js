@@ -827,11 +827,11 @@ function setupHeroCurveSlider(){
 
     for(const card of cards){
       const cCenter = card.offsetLeft + card.offsetWidth / 2 - offset;
-      const t = Math.max(-1.4, Math.min(1.4, (cCenter - sCenter) / halfW));
+      const t = Math.max(-1.25, Math.min(1.25, (cCenter - sCenter) / halfW));
       const t2 = t * t;
-      const rotY = -t * 28;        // Left cards tilt inward right; right cards tilt inward left
-      const transZ = t2 * 110;     // Outer edges pull closer; center curves inward
-      const scale = 0.86 + t2 * 0.14;
+      const rotY = -t * 16;        // Subtle inward curve on left & right cards
+      const transZ = t2 * 36;      // Gentle depth without popping outer cards too much
+      const scale = 0.96 + t2 * 0.04; // Keep center cards balanced and readable
       card.style.transform = `translateZ(${transZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
     }
   }
