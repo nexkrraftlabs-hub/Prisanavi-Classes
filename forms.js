@@ -45,7 +45,7 @@ function inquiry(admission){
 function contact(){
   return intro(
     'Contact Us',
-    'Use the general inquiry form for questions or the admission form to request a batch. All inquiries are routed directly to the institute’s WhatsApp once configured.',
+    'Use the general inquiry form for questions or the admission form to request a batch. All inquiries go straight to the institute’s WhatsApp.',
     button('#inquiry','General inquiry','outline','fa-solid fa-envelope')+button('#admission','Admission form','solid','fa-solid fa-file-signature')+button('#location','Map & location','soft-btn','fa-solid fa-location-dot')
   )+
   `<section class="wrap contact-strip" aria-label="Quick contact options">

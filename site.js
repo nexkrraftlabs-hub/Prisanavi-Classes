@@ -8,7 +8,7 @@ const navIcons = ['fa-house','fa-circle-info','fa-book-open','fa-images','fa-new
 const config = window.institute || {};
 
 const arrow = '<i class="fa-solid fa-arrow-up-right-from-square" style="font-size:.82em" aria-hidden="true"></i>';
-const logo = '<a class="brand" href="index.html"><img src="assets/book.svg" alt="">Prisanavi <b>Classes</b></a>';
+const logo = '<a class="brand" href="index.html" aria-label="Prisanavi Classes — Home"><img src="assets/mark.svg" alt="" width="46" height="29"><span class="brand-text"><span>Prisanavi</span><span>Classes</span></span></a>';
 const links = paths.map((p,i)=>`<a href="${p}.html" ${page===i?'aria-current="page"':''}>${titles[i]}</a>`);
 const drawerLinks = paths.map((p,i)=>`<a href="${p}.html" ${page===i?'aria-current="page"':''}><span class="d-label"><i class="fa-solid ${navIcons[i]}" aria-hidden="true"></i>${titles[i]}</span></a>`);
 const button = (url,label,kind='outline',icon='')=>`<a class="pill ${kind}" href="${url}">${icon?`<i class="${icon}" aria-hidden="true"></i> `:''}${label} ${arrow}</a>`;
@@ -1163,7 +1163,7 @@ function drawMotion(){
   const y = 190 - v*16;
   $('#motion').innerHTML = `<svg viewBox="0 0 340 240" role="img" aria-label="Distance increases from zero to ${v*5} metres in five seconds">
     <text x="10" y="17" fill="var(--ink)" font-weight="700" font-size="12">Distance (m)</text>
-    ${[0,10,20,30,40,50].map((n,i)=>`<path d="M42 ${190-i*32}H312" stroke="#d5e4dc"/><text x="14" y="${195-i*32}" fill="var(--muted)" font-size="11">${n}</text><text x="${38+i*54}" y="211" fill="var(--muted)" font-size="11">${i}</text>`).join('')}
+    ${[0,10,20,30,40,50].map((n,i)=>`<path d="M42 ${190-i*32}H312" stroke="#e4dcd3"/><text x="14" y="${195-i*32}" fill="var(--muted)" font-size="11">${n}</text><text x="${38+i*54}" y="211" fill="var(--muted)" font-size="11">${i}</text>`).join('')}
     <path d="M42 30V190H312" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
     <path d="M42 190L312 ${y}" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/><circle cx="312" cy="${y}" r="6.5" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5"/>
     <text x="150" y="232" fill="var(--ink)" font-weight="700" font-size="12">Time (s)</text></svg>`;
