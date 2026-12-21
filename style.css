@@ -2704,11 +2704,6 @@ img,svg,iframe,video{max-width:100%}
 /* Cards: richer elevation on hover */
 .steps>div,.tile,.story,.board-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .steps>div:hover,.tile:hover,.story:hover,.board-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.icon-box{
-  background:linear-gradient(135deg,var(--green),#c8173f)!important;
-  color:#fff!important;
-  box-shadow:0 10px 22px rgba(163,0,47,.25);
-}
 
 /* Filters / chips */
 .filters button{transition:background .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease}

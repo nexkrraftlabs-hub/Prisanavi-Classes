@@ -1,18 +1,21 @@
 // Media registry: existing photos (0-7) + newly generated editorial images (8-10)
+// Photos from Unsplash (free to use under the Unsplash License, https://unsplash.com/license),
+// loaded from the Unsplash image CDN.
+const unsplash = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80`;
 const mediaFiles = [
-  'assets/0.jpg',
-  'assets/1.jpg',
-  'assets/2.jpg',
-  'assets/3.jpg',
-  'assets/4.jpg',
-  'assets/5.jpg',
-  'assets/6.jpg',
-  'assets/7.jpg',
-  'assets/8.jpg',
-  'assets/9.jpg',
-  'assets/10.jpg',
-  'assets/11.jpg',
-  'assets/12.jpg'
+  unsplash('1757877151735-e48f41c26393'),
+  unsplash('1511629091441-ee46146481b6'),
+  unsplash('1686624386665-4cd01b96d0f6'),
+  unsplash('1597933471507-1ca5765185d8'),
+  unsplash('1680084521816-cc1ad0433ceb'),
+  unsplash('1676313496812-f8fc7c4304cf'),
+  unsplash('1758685733699-04d6544f2655'),
+  unsplash('1594450281353-5a7a067358cc'),
+  unsplash('1532094349884-543bc11b234d'),
+  unsplash('1712762056200-50d8f803ba10'),
+  unsplash('1561089489-f13d5e730d72'),
+  unsplash('1758685848095-249ad965f4f3'),
+  unsplash('1758270705518-b61b40527e76')
 ];
 
 const courses = [
@@ -105,15 +108,15 @@ const scenes = [
   ['At the board','A teacher explaining motion','Classroom'],
   ['Comparing solutions','Two students sharing their methods','Classroom'],
   ['Live Maths lesson','A student following a lesson online','Independent study'],
-  ['Engineering aspirations','An illustrative university building','Study goals'],
+  ['Engineering aspirations','A university campus building','Study goals'],
   ['Medical entrance preparation','Stethoscope and medical books','Study goals'],
-  ['Physics in motion','A Newton’s cradle demonstration','Classroom'],
-  ['Ready for revision','School books, pencils and a globe','Independent study'],
-  ['Chemistry study desk','Glass flasks, molecular model and open textbook','Labs & materials'],
-  ['Study material & DPPs','Printed chapter booklets and Daily Practice Papers','Labs & materials'],
-  ['Maths chalkboard room','Sunlit classroom with calculus graphs on the chalkboard','Classroom'],
-  ['Chemistry faculty','Teacher explaining organic molecular structure at the board','Classroom'],
-  ['Collaborative Maths practice','Students solving geometry and algebra problems together','Classroom']
+  ['Physics in motion','A student working through equations at the board','Classroom'],
+  ['Ready for revision','A desk globe for geography and science revision','Independent study'],
+  ['Chemistry study desk','Clear laboratory glassware on a bench','Labs & materials'],
+  ['Study material & DPPs','Handwritten notes with highlighters','Labs & materials'],
+  ['Classroom session','Students seated in front of chalkboards','Classroom'],
+  ['Faculty at the board','A teacher writing formulas on a chalkboard','Classroom'],
+  ['Group study','Students working through problems together around a laptop','Classroom']
 ];
 
 const answers = {
@@ -147,3 +150,20 @@ const answers = {
     ['Where can I find fees and batch timings?','Use the inquiry form with your class, course and preferred timing. Ask for the current fee and schedule before making a decision.'],
     ['Can a parent make an inquiry?','Yes. A parent or guardian can use their own contact details and include the student’s class and learning goals in the message.']]
 };
+
+// Real feedback from students and parents: [quote, name, detail].
+// Add new reviews here; they appear on the home page feedback wall.
+const testimonials = [
+  ['Visual explanations and Daily Practice Papers made Physics and Maths much clearer before board exams. Solving doubts right in class helped build real confidence.','Student','Class 12 PCM'],
+  ['A disciplined, supportive environment with regular practice and clear guidance across UP Board, CBSE and competitive exam preparation.','Parent','Prisanavi family']
+];
+
+// Facts about the institute shown between testimonials: [headline, line].
+const feedbackFacts = [
+  ['Since 2020','Teaching Classes 9–12, JEE Main &amp; NEET in Malhaur, Lucknow'],
+  ['20+ Years','Faculty experience in Physics, Chemistry &amp; Maths'],
+  ['DPPs','Chapter-wise Daily Practice Papers with doubt solving in class'],
+  ['4–8 PM','Evening batches, Monday to Saturday'],
+  ['5,000+','Students trained so far'],
+  ['3 Boards','UP Board, CBSE and ICSE/ISC preparation']
+];

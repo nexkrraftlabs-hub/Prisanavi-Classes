@@ -23,7 +23,7 @@ function field(label,name,options,extra='',required=true){
 function inquiry(admission){
   const title = admission ? 'Admission request' : 'Course inquiry';
   return `<form method="dialog" id="${admission?'admission':'inquiry'}" class="${admission?'admission-card':'inquiry-card'}" aria-label="${title}" novalidate>
-    <span class="form-badge"><i class="fa-solid ${admission?'fa-file-signature':'fa-envelope-open-text'}" aria-hidden="true"></i>${admission?'New Student Admission':'General Inquiry'}</span>
+    <span class="form-badge"><i class="fa-solid ${admission?'fa-graduation-cap':'fa-comments'}" aria-hidden="true"></i>${admission?'New Student Admission':'General Inquiry'}</span>
     <h2>${admission?'Admission form':'Ask a question'}</h2>
     <p>${admission?'Request a place in a batch. Admission is subject to confirmation by the institute.':'Ask about fees, batch schedules, subjects, live classes or study material.'}</p>
     ${field(admission?'Student’s full name':'Your name','Name',null,'autocomplete="name" minlength="2" maxlength="70" placeholder="Enter full name"')}
@@ -51,9 +51,9 @@ function contact(){
   `<section class="wrap contact-strip" aria-label="Quick contact options">
     ${[
       ['fa-brands fa-whatsapp','WhatsApp',ready?(phoneText||`+${whatsappDigits}`):'Number coming soon',ready?`https://wa.me/${whatsappDigits}`:'#inquiry',ready?'Chat with us':'Use the form below'],
-      ['fa-solid fa-phone','Call us',phoneText||'Number coming soon',phoneText?`tel:${phoneHref}`:'#inquiry',phoneText?'Call now':'Use the form below'],
-      ['fa-solid fa-envelope','Email',emailText||'Email coming soon',emailText?`mailto:${emailText}`:'#inquiry',emailText?'Write to us':'Use the form below'],
-      ['fa-solid fa-location-dot','Visit us',landmarkText||addressText||'Address coming soon','#location','See on map']
+      ['fa-solid fa-phone-volume','Call us',phoneText||'Number coming soon',phoneText?`tel:${phoneHref}`:'#inquiry',phoneText?'Call now':'Use the form below'],
+      ['fa-regular fa-envelope','Email',emailText||'Email coming soon',emailText?`mailto:${emailText}`:'#inquiry',emailText?'Write to us':'Use the form below'],
+      ['fa-solid fa-map-location-dot','Visit us',landmarkText||addressText||'Address coming soon','#location','See on map']
     ].map(([icon,label,value,href,cta])=>`<a class="cs-card" href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener noreferrer"':''}>
       <span class="cs-icon"><i class="${icon}" aria-hidden="true"></i></span>
       <span class="cs-label">${label}</span>
@@ -80,7 +80,7 @@ function contact(){
       </div>
       <div class="location-card">
         <div class="loc-row">
-          <small><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Institute address</small>
+          <small><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>Institute address</small>
           <p id="address-display" class="${addressText?'':'is-empty'}"></p>
         </div>
         <div class="loc-row">
@@ -88,11 +88,11 @@ function contact(){
           <p id="landmark-display" class="${landmarkText?'':'is-empty'}"></p>
         </div>
         <div class="loc-row">
-          <small><i class="fa-solid fa-clock" aria-hidden="true"></i>Office / class hours</small>
+          <small><i class="fa-regular fa-clock" aria-hidden="true"></i>Office / class hours</small>
           <p id="timings-display" class="${timingsText?'':'is-empty'}"></p>
         </div>
         ${phoneText||emailText ? `<div class="loc-row">
-          <small><i class="fa-solid fa-headset" aria-hidden="true"></i>Phone &amp; email</small>
+          <small><i class="fa-solid fa-phone-volume" aria-hidden="true"></i>Phone &amp; email</small>
           <p>${phoneText?`<a href="tel:${esc(phoneHref)}">${esc(phoneText)}</a>`:''}${phoneText&&emailText?'<br>':''}${emailText?`<a href="mailto:${esc(emailText)}">${esc(emailText)}</a>`:''}</p>
         </div>` : ''}
         ${mapLink
@@ -199,6 +199,33 @@ if(page === 5){
 
 if(page === 6) setupForms();
 expandPages();
+
+// Every page gets the home-style photo hero: inner pages wrap their banner
+// content in the red title tab over a photo, and the logo sits on the photo.
+(() => {
+  // [photo, focus]: chosen so the top-left corner behind the logo stays light
+  const pageHeroPhoto = {1:[10,'75% 40%'], 2:[1,'50% 0%'], 3:[2,'25% 0%'], 4:[9,'50% 40%'], 5:[3,'50% 0%'], 6:[4,'50% 40%']};
+  const banner = document.querySelector('#main > .intro, #main > .ab-banner');
+  if (banner && page !== 0) {
+    const inner = banner.querySelector('.wrap') || banner;
+    const hero = document.createElement('section');
+    hero.className = 'u-hero u-hero-page';
+    hero.setAttribute('aria-label', titles[page] || 'Page header');
+    hero.innerHTML = `<div class="u-hero-frame"><div class="u-hero-photo">${photo((pageHeroPhoto[page] || [10])[0], '', 'eager').replace('<img ', `<img style="object-position:${(pageHeroPhoto[page] || [])[1] || '50% 40%'}" `)}</div><div class="u-hero-title u-page-tab"></div></div>`;
+    hero.querySelector('.u-page-tab').append(...inner.childNodes);
+    banner.replaceWith(hero);
+  }
+  const frame = document.querySelector('#main .u-hero-frame');
+  if (!frame) return;
+  document.body.classList.add('has-photo-hero');
+  frame.insertAdjacentHTML('beforeend', '<span class="u-hero-notch" aria-hidden="true"></span>');
+  const tab = document.querySelector('header .bar > .brand');
+  const syncTab = () => tab && document.documentElement.style.setProperty('--tabw', `${tab.offsetWidth}px`);
+  syncTab();
+  addEventListener('resize', syncTab, {passive:true});
+  addEventListener('scroll', () => { if (scrollY < 40) requestAnimationFrame(syncTab); }, {passive:true});
+  document.fonts && document.fonts.ready.then(syncTab);
+})();
 
 // Scroll-reveal for section content + floating back-to-top button
 (() => {

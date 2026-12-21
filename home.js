@@ -44,6 +44,12 @@ function uBatchCards(filter){
     </a>`).join('');
 }
 
+// Students Feedback wall: real testimonials (content.js) between cards of
+// institute facts. Each column holds its cards twice so it can loop.
+const uFbQ = testimonials.map(([text,name,role]) => `<figure class="u-quote"><blockquote>${text}</blockquote><figcaption><span class="u-av">${uEsc(name[0])}</span><b>${uEsc(name)}</b><small>${uEsc(role)}</small></figcaption></figure>`);
+const uFbF = feedbackFacts.map(([big,line]) => `<div class="u-fact"><b class="u-serif">${big}</b><span>${line}</span></div>`);
+const uFbColumn = (cards, dir, secs) => `<div class="u-fb-col u-fb-${dir}"><div class="u-fb-track" style="--dur:${secs}s"><div class="u-fb-set">${cards.join('')}</div><div class="u-fb-set" aria-hidden="true">${cards.join('')}</div></div></div>`;
+
 function home(){
   const addr = (config.address || '').trim();
   const landmark = (config.landmark || '').trim();
@@ -58,7 +64,7 @@ function home(){
   return `
   <section class="u-hero" aria-label="Prisanavi Classes">
     <div class="u-hero-frame">
-      <div class="u-hero-photo">${photo(12,'Two Prisanavi Classes students working through problems together','eager')}</div>
+      <div class="u-hero-photo">${photo(12,'Students studying together around a laptop','eager')}</div>
       <div class="u-hero-title">
         <h1><span class="u-line"><span>Prisanavi</span></span><span class="u-line"><span>Classes</span></span></h1>
         <p class="u-hero-sub">Physics, Chemistry &amp; Maths coaching for Classes 9–12, JEE Main &amp; NEET${since?` · Since ${uEsc(since)}`:''}<br>Malhaur, Lucknow · Live classes, study material &amp; DPPs</p>
@@ -100,7 +106,7 @@ function home(){
       <div class="u-fac-img">${photo(1,'Physics teacher explaining equations on the board')}</div>
       <div class="u-fac-card"><span class="u-chip">Physics</span><h3>Physics Faculty</h3><p>Mechanics, optics, electricity and crash courses — diagram-first explanations with numericals solved step by step.</p></div>
       <div class="u-fac-card"><span class="u-chip">Chemistry</span><h3>Chemistry Faculty</h3><p>Physical, organic and inorganic chemistry — reactions, mole concept and equilibrium connected to board and entrance questions.</p></div>
-      <div class="u-fac-img">${photo(11,'Chemistry teacher drawing a molecular structure')}</div>
+      <div class="u-fac-img">${photo(11,'Chemistry teacher writing formulas on the chalkboard')}</div>
       <div class="u-fac-img">${photo(3,'Maths lesson playing on a laptop during a live class')}</div>
       <div class="u-fac-card"><span class="u-chip">Mathematics</span><h3>Mathematics Faculty</h3><p>Algebra, geometry, trigonometry and calculus — methods practised until students can choose them on their own.</p></div>
     </div>
@@ -126,7 +132,7 @@ function home(){
       </div>
     </div>
   </section>
-  <div class="u-life-photo">${photo(10,'Bright Prisanavi classroom with a chalkboard')}</div>
+  <div class="u-life-photo">${photo(10,'Students in a classroom in front of chalkboards')}</div>
 
   <section class="u-research" aria-labelledby="u-res-title">
     <div class="wrap">
@@ -153,20 +159,9 @@ function home(){
         <h2 id="u-fb-title" class="u-serif"><span>Students</span><span>Feedback</span></h2>
       </div>
       <div class="u-fb-wall">
-        <div class="u-fb-col">
-          <span class="u-fb-ghost"></span>
-          <figure class="u-quote"><blockquote>Visual explanations and Daily Practice Papers made Physics and Maths much clearer before board exams. Solving doubts right in class helped build real confidence.</blockquote><figcaption><span class="u-av">S</span><b>Student</b><small>Class 12 PCM</small></figcaption></figure>
-          <span class="u-fb-ghost"></span>
-        </div>
-        <div class="u-fb-col u-fb-col-up">
-          <span class="u-fb-ghost u-fb-ghost-sm"></span>
-          <figure class="u-quote"><blockquote>A disciplined, supportive environment with regular practice and clear guidance across UP Board, CBSE and competitive exam preparation.</blockquote><figcaption><span class="u-av">P</span><b>Parent</b><small>Prisanavi family</small></figcaption></figure>
-          <span class="u-fb-ghost"></span>
-        </div>
-        <div class="u-fb-col u-fb-col-side">
-          <span class="u-fb-ghost"></span>
-          <span class="u-fb-ghost"></span>
-        </div>
+        ${uFbColumn([uFbQ[0], uFbF[0], uFbF[2], uFbQ[1], uFbF[4]], 'up', 34)}
+        ${uFbColumn([uFbF[1], uFbQ[1], uFbF[3], uFbQ[0], uFbF[5]], 'down', 40)}
+        ${uFbColumn([uFbF[3], uFbF[0], uFbF[5], uFbF[1], uFbF[4], uFbF[2]], 'up u-fb-col-side', 30)}
       </div>
     </div>
   </section>
@@ -216,14 +211,6 @@ function home(){
 
 function setupHomeV2(){
   if(page !== 0) return;
-  // Red header bar starts right after the cream logo tab
-  const bar = document.querySelector('header .bar');
-  const tab = document.querySelector('header .bar > .brand');
-  const syncTab = () => bar && tab && document.documentElement.style.setProperty('--tabw', `${tab.offsetWidth}px`);
-  syncTab();
-  addEventListener('resize', syncTab, {passive:true});
-  addEventListener('scroll', () => { if(scrollY < 40) requestAnimationFrame(syncTab); }, {passive:true});
-  document.fonts && document.fonts.ready.then(syncTab);
   const row = document.getElementById('u-prog-row');
   document.querySelectorAll('[data-prog]').forEach(tab => tab.onclick = () => {
     document.querySelectorAll('[data-prog]').forEach(t => t.setAttribute('aria-selected', t === tab));

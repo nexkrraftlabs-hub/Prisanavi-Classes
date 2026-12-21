@@ -12,7 +12,8 @@ const logo = '<a class="brand" href="index.html" aria-label="Prisanavi Classes �
 const links = paths.map((p,i)=>`<a href="${p}.html" ${page===i?'aria-current="page"':''}>${titles[i]}</a>`);
 const drawerLinks = paths.map((p,i)=>`<a href="${p}.html" ${page===i?'aria-current="page"':''}><span class="d-label"><i class="fa-solid ${navIcons[i]}" aria-hidden="true"></i>${titles[i]}</span></a>`);
 const button = (url,label,kind='outline',icon='')=>`<a class="pill ${kind}" href="${url}">${icon?`<i class="${icon}" aria-hidden="true"></i> `:''}${label} ${arrow}</a>`;
-const photo = (i,alt='',load='lazy')=>`<img loading="${load}" src="${mediaFiles[i]}" alt="${alt}">`;
+const photoSet = i => [640,1000,1600,2200].map(w=>`${mediaFiles[i]}&w=${w} ${w}w`).join(', ');
+const photo = (i,alt='',load='lazy')=>`<img loading="${load}" decoding="async" src="${mediaFiles[i]}&w=1200" srcset="${photoSet(i)}" sizes="${load==='lazy'?'auto, (max-width:700px) 100vw, 60vw':'100vw'}" alt="${alt}">`;
 const heading = (name,action='')=>`<div class="heading"><h2>${name}</h2>${action}</div>`;
 
 function intro(title,desc,actions=''){
@@ -314,13 +315,13 @@ function highlightsShowcase(){
         </div>
       </div>
       <div>
-        <div class="hl-media-tall">${photo(10,'Sunlit classroom with calculus graphs on the chalkboard')}</div>
+        <div class="hl-media-tall">${photo(10,'Students in a classroom in front of chalkboards')}</div>
         <div class="hl-caption">Structured Classroom &amp; Live Boards<span>Visual step-by-step problem solving in PCM</span></div>
       </div>
       <div class="hl-col-right">
         <div>
           <div class="hl-media-short">
-            ${photo(9,'Printed study material booklets and Daily Practice Papers')}
+            ${photo(9,'Handwritten study notes with highlighters')}
             <button type="button" class="hl-play-overlay" data-image="9" aria-label="Preview study material and DPPs"><span><i class="fa-solid fa-play" aria-hidden="true"></i></span></button>
           </div>
           <div class="hl-caption">Study Material &amp; DPPs<span>Click to preview our practice setup</span></div>
@@ -382,7 +383,7 @@ function homeExtraSections(){
           <span>Mechanics, Optics, Electricity &amp; Crash Courses</span>
         </div>
         <div class="ref-faculty-card">
-          <div class="ref-faculty-img">${photo(11,'Chemistry Faculty explaining molecular structure on the whiteboard')}</div>
+          <div class="ref-faculty-img">${photo(11,'Chemistry Faculty writing formulas on the chalkboard')}</div>
           <h3>Chemistry Faculty</h3>
           <span>Physical, Organic &amp; Inorganic Chemistry</span>
         </div>
@@ -438,10 +439,10 @@ function homeExtraSections(){
     <div class="wrap">
       <div class="ref-head"><h2 id="hg-title">Coaching Gallery</h2><p>A glimpse of classrooms, live lessons, study material and collaborative learning.</p></div>
       <div class="ref-gallery-grid">
-        <button type="button" class="ref-gal-item" data-image="10" aria-label="View classroom photo">${photo(10,'Sunlit classroom with chalkboard graphs')}</button>
+        <button type="button" class="ref-gal-item" data-image="10" aria-label="View classroom photo">${photo(10,'Students in a classroom in front of chalkboards')}</button>
         <button type="button" class="ref-gal-item" data-image="12" aria-label="View students studying Maths">${photo(12,'Students solving Maths problems together')}</button>
-        <button type="button" class="ref-gal-item" data-image="9" aria-label="View study material and DPPs">${photo(9,'Study material booklets and Daily Practice Papers')}</button>
-        <button type="button" class="ref-gal-item" data-image="8" aria-label="View chemistry study setup">${photo(8,'Chemistry lab glassware and molecular model')}</button>
+        <button type="button" class="ref-gal-item" data-image="9" aria-label="View study material and DPPs">${photo(9,'Handwritten study notes with highlighters')}</button>
+        <button type="button" class="ref-gal-item" data-image="8" aria-label="View chemistry study setup">${photo(8,'Chemistry lab glassware')}</button>
       </div>
       <div class="ref-center-cta"><a class="co-btn" href="gallery.html">View Full Gallery <i class="fa-solid fa-arrow-right" style="margin-left:6px" aria-hidden="true"></i></a></div>
     </div>
@@ -624,7 +625,7 @@ function home(){
   <section class="about-brief" aria-labelledby="about-brief-title">
     <div class="wrap about-brief-grid">
       <div class="about-brief-media">
-        ${photo(10,'Prisanavi Classes sunlit classroom with calculus and geometry on the board')}
+        ${photo(10,'Students in a classroom in front of chalkboards')}
       </div>
       <div class="about-brief-copy">
         <h2 id="about-brief-title">About Our Coaching</h2>
@@ -678,7 +679,7 @@ function about(){
 
   <section class="ref-sec" id="who-we-are">
     <div class="wrap ab-who-grid">
-      <div class="ab-who-media">${photo(10,'Prisanavi Classes sunlit classroom with calculus and geometry on the board','eager')}</div>
+      <div class="ab-who-media">${photo(10,'Students in a classroom in front of chalkboards','eager')}</div>
       <div class="ab-who-copy">
         <h2>Who We Are</h2>
         <p>Prisanavi Classes is a dedicated coaching institute teaching <strong>Physics, Chemistry and Maths</strong> to students in <strong>Classes 9, 10, 11, 12</strong>, <strong>IIT-JEE / JEE Main</strong> and <strong>NEET</strong>. With structured study material and Daily Practice Papers (DPPs), we focus on clear concepts rather than rote memorisation.</p>
@@ -788,7 +789,7 @@ function about(){
       <div class="ab-fac-row">
         <div class="ab-fac-card">${photo(3,'Mathematics Faculty teaching online') }<div><h3>Mathematics Faculty</h3><span>Algebra, Geometry &amp; Calculus</span></div></div>
         <div class="ab-fac-card">${photo(1,'Physics Faculty explaining formulas on chalkboard') }<div><h3>Physics Faculty</h3><span>Mechanics, Optics &amp; Electricity</span></div></div>
-        <div class="ab-fac-card">${photo(11,'Chemistry Faculty explaining molecular structure') }<div><h3>Chemistry Faculty</h3><span>Physical, Organic &amp; Inorganic</span></div></div>
+        <div class="ab-fac-card">${photo(11,'Chemistry Faculty writing formulas on the chalkboard') }<div><h3>Chemistry Faculty</h3><span>Physical, Organic &amp; Inorganic</span></div></div>
       </div>
     </div>
   </section>
@@ -1071,7 +1072,7 @@ function setupCoursesPage(){
 function gallery(){
   return intro(
     'Learning in pictures',
-    'A visual guide to lessons, study habits, laboratories and exam goals. These AI-generated illustrations do not depict our actual students, teachers or premises.'
+    'A visual guide to lessons, study habits, laboratories and exam goals. These are stock photos and do not show our actual students, teachers or premises.'
   )+
   `<section class="wrap">
     ${filters(['All','Classroom','Independent study','Study goals','Labs & materials'])}
@@ -1124,7 +1125,7 @@ function aboutMore(){
         ['Change one condition','What happens if you double both mass and force? Dividing 12 N by 4 kg gives 3 m/s². The acceleration stays the same as in the original 2 kg case.']
       ])}
     </div>
-    ${photo(6,'Metal balls suspended in a Newton’s cradle')}
+    ${photo(6,'Student working through equations at the chalkboard')}
   </section>`+
   featureRows('For parents','A weekly conversation about progress',[
     ['Ask for an explanation','Choose one diagram from the notebook. Ask the student to explain each label and predict what would change if one value doubled.','','fa-solid fa-comment-dots'],
