@@ -4,20 +4,30 @@
 const unsplash = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80`;
 const mediaFiles = [
   unsplash('1757877151735-e48f41c26393'),
-  unsplash('1511629091441-ee46146481b6'),
+  unsplash('1766853042063-e7fbaccb42c2'),
   unsplash('1686624386665-4cd01b96d0f6'),
   unsplash('1597933471507-1ca5765185d8'),
   unsplash('1680084521816-cc1ad0433ceb'),
   unsplash('1676313496812-f8fc7c4304cf'),
-  unsplash('1758685733699-04d6544f2655'),
+  unsplash('1752579664702-e6609516e21a'),
   unsplash('1594450281353-5a7a067358cc'),
   unsplash('1532094349884-543bc11b234d'),
   unsplash('1712762056200-50d8f803ba10'),
-  unsplash('1561089489-f13d5e730d72'),
-  unsplash('1758685848095-249ad965f4f3'),
-  unsplash('1758270705518-b61b40527e76'),
+  unsplash('1722573783625-eceb04251036'),
+  unsplash('1758691736821-f1a600c0c3f1'),
+  unsplash('1682962232755-f1d051ddb638'),
   unsplash('1758691736498-422201cc57da'),
-  unsplash('1661595677003-157c57d7d3e4')
+  unsplash('1661595677003-157c57d7d3e4'),
+  // 15–23: Indian coaching-class photos for the blog
+  unsplash('1629306262232-1f854b4b0b13'),
+  unsplash('1660795864432-6e63a88bfb40'),
+  unsplash('1709290749293-c6152a187b14'),
+  unsplash('1642140027869-03591a109d61'),
+  unsplash('1642140076947-7d410aaaa911'),
+  unsplash('1573894999291-f440466112cc'),
+  unsplash('1514369118554-e20d93546b30'),
+  unsplash('1656266724105-302774929dfd'),
+  unsplash('1780742961135-7f6b965530fa')
 ];
 
 const courses = [
@@ -56,47 +66,47 @@ const pillars = [
 ];
 
 const stories = [
-  ['Study tips','How to turn a daily practice paper into a revision plan',9,
+  ['Study tips','How to turn a daily practice paper into a revision plan',15,
     'A score tells you how many questions went wrong. A short note beside each mistake tells you what to study tomorrow.',
     'Start with a closed-book attempt','Pick a small set from your Daily Practice Paper (DPP). Put your notes away and mark any answer you guessed, even if you got it right. A lucky guess deserves another attempt.',
     'Find the first wrong step','Compare your work with the solution one line at a time. Label the first difference as a concept gap, a setup mistake or an arithmetic slip. If you used distance in place of displacement, revisit the definitions before doing another calculation.',
     'Choose tomorrow’s first question','Write a fresh version with different numbers. Try it before opening your notes the next day. If the same mistake returns, take both attempts to your next class and ask about the step that changed.'],
-  ['JEE Main','A three-pass strategy for mixed question sets',4,
+  ['JEE Main','A three-pass strategy for mixed question sets',16,
     'Use a practice set to find out when it pays to move on from a difficult question.',
     'First, look for a clear route','Read each question and decide whether you can name a starting equation or method. Solve the ones with a clear, short route. Circle questions that you understand but expect to take longer.',
     'Return to longer calculations','Start with the circled problems. Write down the intermediate quantity you need before substituting values. If two attempts lead to the same dead end, leave a note about the obstacle and move on.',
     'Save time for checks','Revisit unanswered problems and check signs, units and copied values. After marking the set, compare time spent with correct answers on each pass. Use that evidence to adjust your next practice session.'],
-  ['Physics','What a velocity–time graph really tells you',6,
+  ['Physics','What a velocity–time graph really tells you',17,
     'A horizontal line can describe a moving object. The trick is to check what the vertical axis measures.',
     'Read the height','Imagine a cyclist moving east at 4 m/s for 5 seconds. With east taken as positive, the graph is a horizontal line at 4. The cyclist keeps moving even though the line stays flat.',
     'Read the slope','Acceleration measures how quickly velocity changes. A flat segment has zero slope. If velocity then rises from 4 to 10 m/s over 3 seconds at a steady rate, the acceleration is (10 − 4) ÷ 3 = 2 m/s².',
     'Read the area','The first rectangle has area 4 × 5 = 20 metres. The next segment adds (4 + 10) × 3 ÷ 2 = 21 metres. Total displacement is 41 metres east. A segment below the axis would subtract from displacement.'],
-  ['NEET','A simpler way to check mole calculations',5,
+  ['NEET','A simpler way to check mole calculations',18,
     'Keep the units visible through every conversion to catch an inverted fraction before it costs you a mark.',
     'Name the starting quantity','Suppose you have 9 g of water and need the number of molecules. Write the route first. Grams convert to moles, then moles convert to molecules.',
     'Cancel one unit at a time','Using 18 g/mol for water, divide 9 g by 18 g/mol to get 0.5 mol. Multiply by approximately 6.02 × 10²³ molecules per mole. That gives about 3.01 × 10²³ molecules.',
     'Check the wording','If the question asks for hydrogen atoms, each water molecule contributes two. Double your result. Try the same calculation for 36 g of water and check that the number of molecules is four times your first answer.'],
-  ['Maths','Two checks for a quadratic equation',10,
+  ['Maths','Two checks for a quadratic equation',19,
     'You can check a pair of roots without solving the entire equation again.',
     'Compare the sum','For ax² + bx + c = 0 with a nonzero, the two roots add to −b/a. In 2x² − 7x + 3 = 0 the target is 7/2. The proposed roots 3 and 1/2 meet that condition.',
     'Compare the product','The product must be c/a. Here it is 3/2, exactly what you get by multiplying 3 by 1/2. Both checks matter because many different pairs share a sum.',
     'Find a sign error','Change the middle term to +7x. The product stays positive but the sum becomes negative. Both roots must now be negative. Substitute −3 and −1/2 to confirm.'],
-  ['Board exams','Practise writing answers that show your reasoning',7,
+  ['Board exams','Practise writing answers that show your reasoning',20,
     'A clear solution lets a reader follow your method even when the final calculation is complicated.',
     'Read the command word','A question asking you to explain needs a reason. A calculation needs a method and a result. Underline the requested quantity before you begin.',
     'Make the method visible','For a circuit problem, sketch the connections, label the known values and write the relationship you intend to use. For example, 6 V across a 3 Ω resistor gives I = V/R = 2 A.',
     'Review as a reader','Cover the original question. Can you tell what each symbol means? Check the unit, diagram labels and whether your last sentence directly answers the question. Repeat with a fresh problem under a time limit.'],
-  ['Chemistry','How to balance equations by counting atoms',8,
+  ['Chemistry','How to balance equations by counting atoms',21,
     'Use a simple tally to make sure every atom that enters a reaction also appears in its products.',
     'Start with the formulas','Consider aluminium reacting with oxygen to form aluminium oxide. Start with Al + O₂ → Al₂O₃. Changing a subscript would change the substance, so only change the numbers in front of formulas.',
     'Match the oxygen','The smallest common multiple of two and three is six. Three O₂ molecules supply six oxygen atoms. Two units of Al₂O₃ contain six oxygen atoms and four aluminium atoms.',
     'Check both sides','The result is 4Al + 3O₂ → 2Al₂O₃. Count four aluminium and six oxygen atoms on each side. Try Mg + O₂ → MgO next. The smallest whole-number coefficients are 2, 1 and 2.'],
-  ['Study tips','A week of revision for one difficult chapter',1,
+  ['Study tips','A week of revision for one difficult chapter',22,
     'Build a short revision cycle around a single learning goal. Here is one way to plan a week on electricity.',
     'Days 1 and 2','Sketch a circuit from memory and label the current and potential difference. Check the diagram against your notes. Next day, explain in words what a resistor does and practise rearranging V = IR.',
     'Days 3 to 5','Try a series circuit and a parallel circuit. For each, write down what stays the same across components. On day five, mix the two question types and identify the arrangement without looking at a heading.',
     'Days 6 and 7','Write one complete answer under a time limit. Check the units and explain your reasoning aloud. The next day, revisit the hardest part with a fresh problem and choose a new target based on what is still unclear.'],
-  ['Maths','From a word problem to two equations',2,
+  ['Maths','From a word problem to two equations',23,
     'Two notebooks and three pens cost ₹90. One notebook and two pens cost ₹50. How much does each item cost?',
     'Name the unknowns','Let n represent the price of one notebook and p the price of one pen in rupees. Each purchase gives a separate equation. Write 2n + 3p = 90 and n + 2p = 50.',
     'Make one coefficient match','Double the second equation to get 2n + 4p = 100. Subtract the first equation from this one. The notebooks cancel and you get p = 10. Substituting into n + 2p = 50 gives n = 30.',
@@ -107,20 +117,29 @@ const readingTimes = ['4 min read','3 min read','4 min read','3 min read','3 min
 
 const scenes = [
   ['Daily practice','A student working through a paper','Independent study'],
-  ['At the board','A teacher explaining motion','Classroom'],
+  ['Digital board lesson','A teacher explaining a graph on a digital board','Classroom'],
   ['Comparing solutions','Two students sharing their methods','Classroom'],
   ['Live Maths lesson','A student following a lesson online','Independent study'],
   ['Engineering aspirations','A university campus building','Study goals'],
   ['Medical entrance preparation','Stethoscope and medical books','Study goals'],
-  ['Physics in motion','A student working through equations at the board','Classroom'],
+  ['Smart classroom','A classroom with a large digital display','Classroom'],
   ['Ready for revision','A desk globe for geography and science revision','Independent study'],
   ['Chemistry study desk','Clear laboratory glassware on a bench','Labs & materials'],
   ['Study material & DPPs','Handwritten notes with highlighters','Labs & materials'],
-  ['Classroom session','Students seated in front of chalkboards','Classroom'],
-  ['Faculty at the board','A teacher writing formulas on a chalkboard','Classroom'],
-  ['Group study','Students working through problems together around a laptop','Classroom'],
+  ['Classroom session','Students in class with a projected digital screen','Classroom'],
+  ['Faculty on the digital screen','A teacher explaining a lesson on a digital screen','Classroom'],
+  ['Group study','Students studying together around a table','Classroom'],
   ['Digital board lesson','A teacher explaining graphs on a large interactive digital board','Classroom'],
-  ['Tablet teaching','A diagram being drawn step by step with a stylus on a tablet','Independent study']
+  ['Tablet teaching','A diagram being drawn step by step with a stylus on a tablet','Independent study'],
+  ['Coaching class','Students listening closely during a coaching class','Classroom'],
+  ['Test day','Students writing a test in an exam hall','Classroom'],
+  ['Full classroom','A teacher taking a class of senior secondary students','Classroom'],
+  ['Solving the paper','A student writing answers in a practice paper','Independent study'],
+  ['Answer writing','A student writing step-by-step answers in class','Independent study'],
+  ['Board exam batch','Students attentive in a classroom','Classroom'],
+  ['Self study','A student revising from a textbook','Independent study'],
+  ['Exam preparation','A student sitting beside a stack of preparation books','Study goals'],
+  ['Study circle','Students working through a chapter together','Classroom']
 ];
 
 const answers = {
@@ -171,3 +190,18 @@ const feedbackFacts = [
   ['5,000+','Students trained so far'],
   ['3 Boards','UP Board, CBSE and ICSE/ISC preparation']
 ];
+
+// Line illustrations for each course card (index matches `courses`).
+const courseArtSvg = [
+  '<circle class="f" cx="44" cy="38" r="28"/><circle class="s" cx="44" cy="38" r="22"/><circle class="s" cx="44" cy="38" r="13"/><circle class="d" cx="44" cy="38" r="4"/><path class="t" d="M86 8 L48 35"/><path class="t" d="M86 8 l-10 1.5 M86 8 l-1.5 10"/><path class="t" d="M79 11 l3.5 5 M74 14.5 l3.5 5"/>',
+  '<circle class="f" cx="48" cy="38" r="28"/><path class="s" d="M30 10 v16 a12 12 0 0 0 24 0 V10"/><path class="s" d="M26 10 h7 M51 10 h7"/><path class="s" d="M42 38 v10 a12 12 0 0 0 24 0 v-6"/><circle class="s" cx="66" cy="36" r="6"/><circle class="d" cx="66" cy="36" r="2"/><path class="t" d="M6 62 h14 l4 -8 l5 14 l4 -10 l3 4 h14"/>',
+  '<circle class="f" cx="48" cy="36" r="28"/><ellipse class="s" cx="48" cy="36" rx="30" ry="11"/><ellipse class="s" cx="48" cy="36" rx="30" ry="11" transform="rotate(60 48 36)"/><ellipse class="t" cx="48" cy="36" rx="30" ry="11" transform="rotate(-60 48 36)"/><circle class="d" cx="48" cy="36" r="4.5"/><circle class="d" cx="78" cy="36" r="2.6"/>',
+  '<circle class="f" cx="48" cy="40" r="28"/><path class="s" d="M14 56 Q31 48 48 56 Q65 48 82 56 V34 Q65 26 48 34 Q31 26 14 34 Z"/><path class="s" d="M48 34 V56"/><path class="t" d="M48 32 V14"/><path class="t" d="M48 22 q-10 -2 -12 -11 q10 0 12 11 M48 17 q8 -2 11 -10 q-9 0 -11 10"/>',
+  '<circle class="f" cx="46" cy="38" r="28"/><path class="s" d="M46 12 L70 58 H22 Z"/><path class="s" d="M4 46 L38 36"/><path class="t" d="M57 33 L92 20"/><path class="s" d="M58 37 L92 34"/><path class="t" d="M59 41 L92 48"/>',
+  '<circle class="f" cx="46" cy="38" r="28"/><path class="s" d="M16 62 H86 M16 62 V8"/><path class="s" d="M66 24 V62 M16 24 H66" stroke-dasharray="3 5"/><path class="t" d="M16 62 L66 24"/><path class="t" d="M66 24 l-10.5 1 M66 24 l-3.5 10"/><path class="s" d="M32 62 A16 16 0 0 0 29 52.5"/>',
+  '<circle class="f" cx="48" cy="38" r="28"/><path class="s" d="M12 64 H88 M18 68 V8"/><path class="s" d="M20 60 C38 58 44 20 84 12"/><path class="t" d="M24 66 L76 16"/><circle class="d" cx="49" cy="40" r="3.6"/>',
+  '<circle class="f" cx="46" cy="38" r="28"/><rect class="s" x="22" y="10" width="40" height="54" rx="4"/><path class="s" d="M30 24 H54 M30 33 H54 M30 42 H46"/><path class="s" d="M22 18 h-5 M22 29 h-5 M22 40 h-5 M22 51 h-5"/><path class="t" d="M74 12 L84 16 L68 60 L61 64 L58 57 Z"/><path class="t" d="M58 57 l9 4 M71 19 l10 4"/>',
+  '<circle class="f" cx="48" cy="40" r="28"/><rect class="s" x="16" y="50" width="62" height="12" rx="2"/><rect class="t" x="24" y="36" width="54" height="12" rx="2"/><rect class="s" x="20" y="22" width="50" height="12" rx="2"/><path class="s" d="M27 50 v12 M30 22 v12"/><path class="t" d="M67 36 v12"/><path class="d" d="M62 8 l3 6 6.5 1 -4.8 4.6 1.2 6.4 -5.9 -3.1 -5.9 3.1 1.2 -6.4 -4.8 -4.6 6.5 -1z"/>',
+  '<circle class="f" cx="42" cy="40" r="28"/><path class="s" d="M34 10 H50 M38 10 V28 L22 58 a4 4 0 0 0 3.6 6 H56.4 a4 4 0 0 0 3.6 -6 L46 28 V10"/><path class="t" d="M28 48 H56"/><circle class="s" cx="38" cy="55" r="2.6"/><circle class="s" cx="48" cy="57" r="1.8"/><circle class="t" cx="78" cy="18" r="5"/><circle class="s" cx="87" cy="35" r="4"/><circle class="s" cx="69" cy="33" r="3.6"/><path class="s" d="M80.5 23 L85 31 M75.5 22.5 L71.5 29.8"/>'
+];
+const courseArt = i => courseArtSvg[i] ? `<svg class="course-art" viewBox="0 0 96 72" aria-hidden="true" focusable="false">${courseArtSvg[i]}</svg>` : '';

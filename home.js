@@ -28,6 +28,7 @@ function uProgramCards(group){
     const [title, subjects] = courses[i];
     return `<a class="u-prog" href="courses.html#course-${i}">
       <span class="u-prog-fill" aria-hidden="true"></span>
+      <span class="u-prog-art">${courseArt(i)}</span>
       <span class="u-prog-title">${title}<span class="u-prog-sub">${subjects}</span></span>
       <span class="u-prog-foot"><span class="u-tag">${uProgramTag(i)}</span><span class="u-circle">${uArrow}</span></span>
     </a>`;
@@ -64,7 +65,7 @@ function home(){
   return `
   <section class="u-hero" aria-label="Prisanavi Classes">
     <div class="u-hero-frame">
-      <div class="u-hero-photo">${photo(12,'Students studying together around a laptop','eager')}</div>
+      <div class="u-hero-photo">${photo(12,'Students studying together around a table','eager')}</div>
       <div class="u-hero-title">
         <h1><span class="u-line"><span>Prisanavi</span></span><span class="u-line"><span>Classes</span></span></h1>
         <p class="u-hero-sub">Physics, Chemistry &amp; Maths coaching for Classes 9–12, JEE Main &amp; NEET${since?` · Since ${uEsc(since)}`:''}<br>Malhaur, Lucknow · Live classes, study material &amp; DPPs</p>
@@ -103,10 +104,10 @@ function home(){
       <h2 id="u-fac-title" class="u-display">Our skilled faculty helps students master Physics, Chemistry &amp; Maths</h2>
     </div>
     <div class="wrap u-fac-grid">
-      <div class="u-fac-img">${photo(1,'Physics teacher explaining equations on the board')}</div>
+      <div class="u-fac-img">${photo(1,'Physics teacher explaining a graph on a digital board')}</div>
       <div class="u-fac-card"><span class="u-chip">Physics</span><h3>Physics Faculty</h3><p>Mechanics, optics, electricity and crash courses — diagram-first explanations with numericals solved step by step.</p></div>
       <div class="u-fac-card"><span class="u-chip">Chemistry</span><h3>Chemistry Faculty</h3><p>Physical, organic and inorganic chemistry — reactions, mole concept and equilibrium connected to board and entrance questions.</p></div>
-      <div class="u-fac-img">${photo(11,'Chemistry teacher writing formulas on the chalkboard')}</div>
+      <div class="u-fac-img">${photo(11,'Chemistry teacher teaching on a digital screen')}</div>
       <div class="u-fac-img">${photo(3,'Maths lesson playing on a laptop during a live class')}</div>
       <div class="u-fac-card"><span class="u-chip">Mathematics</span><h3>Mathematics Faculty</h3><p>Algebra, geometry, trigonometry and calculus — methods practised until students can choose them on their own.</p></div>
     </div>
@@ -158,14 +159,14 @@ function home(){
         </article>
         <article class="u-dig-card u-dig-app">
           <div class="u-dig-app-text">
-            <span class="u-dig-soon"><span></span>Coming soon</span>
+            <div class="u-dig-app-head"><img class="app-icon" src="assets/app-icon.svg" alt="Prisanavi Classes app icon" width="64" height="64"><span class="u-dig-soon"><span></span>Coming soon</span></div>
             <h3>The Prisanavi Classes app</h3>
             <p>Live classes, study material and Daily Practice Papers together in one app — launching on Google Play.</p>
             <span class="u-dig-play" aria-label="Coming soon on Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i><span><small>Coming soon on</small>Google Play</span></span>
           </div>
           <div class="u-phone" aria-hidden="true">
             <div class="u-phone-screen">
-              <div class="u-phone-top"><img src="assets/mark.svg" alt=""><b>Prisanavi<br>Classes</b></div>
+              <div class="u-phone-top"><img class="app-icon" src="assets/app-icon.svg" alt=""><b>Prisanavi<br>Classes</b></div>
               <div class="u-phone-live"><span class="u-live-dot"></span>Live now · Physics</div>
               <div class="u-phone-row"><i class="fa-solid fa-chalkboard"></i>Live classes</div>
               <div class="u-phone-row"><i class="fa-solid fa-book-open"></i>Study material</div>
@@ -187,7 +188,7 @@ function home(){
       </div>
     </div>
   </section>
-  <div class="u-life-photo">${photo(10,'Students in a classroom in front of chalkboards')}</div>
+  <div class="u-life-photo">${photo(10,'Students in class with a projected digital screen')}</div>
 
   <section class="u-research" aria-labelledby="u-res-title">
     <div class="wrap">

@@ -204,7 +204,7 @@ expandPages();
 // content in the red title tab over a photo, and the logo sits on the photo.
 (() => {
   // [photo, focus]: chosen so the top-left corner behind the logo stays light
-  const pageHeroPhoto = {1:[10,'75% 40%'], 2:[1,'50% 0%'], 3:[2,'25% 0%'], 4:[9,'50% 40%'], 5:[3,'50% 0%'], 6:[4,'50% 40%']};
+  const pageHeroPhoto = {1:[11,'20% 30%'], 2:[6,'50% 30%'], 3:[2,'25% 0%'], 4:[15,'50% 30%'], 5:[3,'50% 0%'], 6:[4,'50% 40%']};
   const banner = document.querySelector('#main > .intro, #main > .ab-banner');
   if (banner && page !== 0) {
     const inner = banner.querySelector('.wrap') || banner;

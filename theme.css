@@ -690,3 +690,46 @@ header #drawer .drawer-nav a i{color:var(--red)}
 header #drawer .drawer-nav a[aria-current="page"]{color:var(--red)!important;background:var(--cream)}
 header #drawer .drawer-nav a::after,header #drawer .drawer-nav [aria-current]::after{display:none!important}
 header #drawer nav{animation:none}
+
+/* ---- Course illustrations ---- */
+.course-art{display:block;width:88px;height:66px;color:var(--red);overflow:visible}
+.course-art .s{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.course-art .t{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.course-art .f{fill:#f8e3e8;stroke:none}
+.course-art .d{fill:currentColor;stroke:none}
+.course-art *{transition:stroke .3s ease,fill .3s ease}
+.u-prog{min-height:250px}
+.u-prog-art{display:block;margin-bottom:18px}
+.u-prog:hover .course-art{color:#ff8fa8}
+.u-prog:hover .course-art .t{stroke:#8fd0cb}
+.u-prog:hover .course-art .f{fill:rgba(255,255,255,.07)}
+.u-prog-foot{margin-top:24px}
+.crs-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.crs-top .crs-badge{margin:0}
+.crs-art .course-art{width:80px;height:60px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.crs-card:hover .crs-art .course-art{transform:rotate(-4deg) scale(1.06)}
+
+/* ---- App icon ---- */
+.app-icon{display:inline-block;border-radius:22%;box-shadow:0 6px 16px rgba(122,0,35,.28);flex:none;vertical-align:middle}
+.app-icon-xs{width:22px;height:22px;border-radius:6px;box-shadow:none;margin-right:4px;vertical-align:-6px}
+.u-dig-app-head{display:flex;align-items:center;gap:14px}
+.u-dig-app-head .app-icon{width:64px;height:64px;box-shadow:0 10px 24px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.35)}
+.u-phone-top .app-icon{width:30px;height:30px;border-radius:8px;box-shadow:none}
+.foot-app{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#fff}
+.foot-app .app-icon{width:34px;height:34px;border-radius:9px;box-shadow:none}
+.foot-app small{display:block;font-size:10.5px;font-weight:400;opacity:.65;text-transform:uppercase;letter-spacing:.06em}
+.play-wrap{display:inline-flex;align-items:center;gap:10px}
+.play-wrap .app-icon{width:43px;height:43px;border-radius:11px}
+
+/* ---- Home hero: crop the dark curtains so the logo sits on the light wall ---- */
+.u-hero:not(.u-hero-page) .u-hero-photo img{object-position:62% 35%;transform:scale(1.24);transform-origin:100% 45%}
+@media (prefers-reduced-motion:no-preference){
+  .u-hero:not(.u-hero-page) .u-hero-photo img{animation-name:uHeroZoomHome}
+}
+@keyframes uHeroZoomHome{from{transform:scale(1.5)}to{transform:scale(1.24)}}
+@media (max-width:700px){
+  .u-hero:not(.u-hero-page) .u-hero-photo img{transform:none;object-position:40% 35%}
+  @media (prefers-reduced-motion:no-preference){.u-hero:not(.u-hero-page) .u-hero-photo img{animation-name:uHeroZoom}}
+}
+.foot-app small{color:rgba(255,255,255,.7)!important;opacity:1}
+.u-dig-play small{color:rgba(255,255,255,.72)!important}

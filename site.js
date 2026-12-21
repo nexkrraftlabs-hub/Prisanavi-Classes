@@ -43,7 +43,8 @@ function pillarsBand(){
 function playBadge(){
   const available=/^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+/.test((config.playStore||'').trim());
   const badge=`<div class="play"><svg viewBox="0 0 32 34" aria-hidden="true"><path fill="#41cbff" d="M2 2L18 17 2 32Z"/><path fill="#38d287" d="M2 2Q3 0 6 2L24 12 18 18Z"/><path fill="#ff4856" d="M2 32Q3 34 6 32L24 22 18 16Z"/><path fill="#ffcc32" d="M18 16L23 11.5 30 15Q33 17 30 19L23 22.5Z"/></svg><div><span>${available?'GET IT ON':'COMING SOON ON'}</span>Google Play</div></div>`;
-  return available?`<a href="${encodeURI(config.playStore.trim())}" target="_blank" rel="noopener noreferrer">${badge}</a>`:badge;
+  const withIcon=`<div class="play-wrap"><img class="app-icon" src="assets/app-icon.svg" alt="Prisanavi Classes app icon" width="43" height="43">${badge}</div>`;
+  return available?`<a href="${encodeURI(config.playStore.trim())}" target="_blank" rel="noopener noreferrer">${withIcon}</a>`:withIcon;
 }
 
 // Header & Mobile Side Drawer
@@ -144,7 +145,7 @@ $('footer').innerHTML = `${inboxBanner}
       <span><i class="fa-solid fa-video" aria-hidden="true"></i> Live Classes</span>
       <span><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Daily Practice Papers</span>
     </div>
-    <span><i class="fa-brands fa-google-play" style="color:var(--green);margin-right:6px" aria-hidden="true"></i>App coming soon on Google Play</span>
+    <span class="foot-app"><img class="app-icon" src="assets/app-icon.svg" alt="" width="34" height="34"><span><small>Prisanavi Classes app</small>Coming soon on Google Play</span></span>
   </div>
   <div class="base"><div class="wrap">
     <span>© ${new Date().getFullYear()} Prisanavi Classes. All rights reserved.</span>
@@ -315,7 +316,7 @@ function highlightsShowcase(){
         </div>
       </div>
       <div>
-        <div class="hl-media-tall">${photo(10,'Students in a classroom in front of chalkboards')}</div>
+        <div class="hl-media-tall">${photo(10,'Students in class with a projected digital screen')}</div>
         <div class="hl-caption">Structured Classroom &amp; Live Boards<span>Visual step-by-step problem solving in PCM</span></div>
       </div>
       <div class="hl-col-right">
@@ -378,12 +379,12 @@ function homeExtraSections(){
       <div class="ref-head"><h2 id="faculty-title">Our Expert Faculty</h2><p>A dedicated team of subject educators committed to conceptual clarity.</p></div>
       <div class="ref-faculty-grid">
         <div class="ref-faculty-card">
-          <div class="ref-faculty-img">${photo(1,'Physics Faculty explaining motion and mechanics on the board')}</div>
+          <div class="ref-faculty-img">${photo(1,'Physics Faculty explaining a graph on a digital board')}</div>
           <h3>Physics Faculty</h3>
           <span>Mechanics, Optics, Electricity &amp; Crash Courses</span>
         </div>
         <div class="ref-faculty-card">
-          <div class="ref-faculty-img">${photo(11,'Chemistry Faculty writing formulas on the chalkboard')}</div>
+          <div class="ref-faculty-img">${photo(11,'Chemistry Faculty teaching on a digital screen')}</div>
           <h3>Chemistry Faculty</h3>
           <span>Physical, Organic &amp; Inorganic Chemistry</span>
         </div>
@@ -439,8 +440,8 @@ function homeExtraSections(){
     <div class="wrap">
       <div class="ref-head"><h2 id="hg-title">Coaching Gallery</h2><p>A glimpse of classrooms, live lessons, study material and collaborative learning.</p></div>
       <div class="ref-gallery-grid">
-        <button type="button" class="ref-gal-item" data-image="10" aria-label="View classroom photo">${photo(10,'Students in a classroom in front of chalkboards')}</button>
-        <button type="button" class="ref-gal-item" data-image="12" aria-label="View students studying Maths">${photo(12,'Students solving Maths problems together')}</button>
+        <button type="button" class="ref-gal-item" data-image="10" aria-label="View classroom photo">${photo(10,'Students in class with a projected digital screen')}</button>
+        <button type="button" class="ref-gal-item" data-image="12" aria-label="View students studying Maths">${photo(12,'Students studying together around a table')}</button>
         <button type="button" class="ref-gal-item" data-image="9" aria-label="View study material and DPPs">${photo(9,'Handwritten study notes with highlighters')}</button>
         <button type="button" class="ref-gal-item" data-image="8" aria-label="View chemistry study setup">${photo(8,'Chemistry lab glassware')}</button>
       </div>
@@ -491,7 +492,7 @@ function homeExtraSections(){
       <div class="ref-head"><h2 id="ann-title">Latest News &amp; Announcements</h2><p>Stay updated with new batches, study resources and app launch updates.</p></div>
       <div class="ref-grid-3">
         <div class="ref-card">
-          <small><i class="fa-brands fa-google-play" aria-hidden="true"></i> App Update</small>
+          <small><img class="app-icon app-icon-xs" src="assets/app-icon.svg" alt="" width="22" height="22"> App Update</small>
           <h3>Prisanavi App Coming Soon</h3>
           <p>Live classes, chapter notes and Daily Practice Papers will soon be available on Google Play Store.</p>
         </div>
@@ -625,7 +626,7 @@ function home(){
   <section class="about-brief" aria-labelledby="about-brief-title">
     <div class="wrap about-brief-grid">
       <div class="about-brief-media">
-        ${photo(10,'Students in a classroom in front of chalkboards')}
+        ${photo(10,'Students in class with a projected digital screen')}
       </div>
       <div class="about-brief-copy">
         <h2 id="about-brief-title">About Our Coaching</h2>
@@ -679,7 +680,7 @@ function about(){
 
   <section class="ref-sec" id="who-we-are">
     <div class="wrap ab-who-grid">
-      <div class="ab-who-media">${photo(10,'Students in a classroom in front of chalkboards','eager')}</div>
+      <div class="ab-who-media">${photo(10,'Students in class with a projected digital screen','eager')}</div>
       <div class="ab-who-copy">
         <h2>Who We Are</h2>
         <p>Prisanavi Classes is a dedicated coaching institute teaching <strong>Physics, Chemistry and Maths</strong> to students in <strong>Classes 9, 10, 11, 12</strong>, <strong>IIT-JEE / JEE Main</strong> and <strong>NEET</strong>. With structured study material and Daily Practice Papers (DPPs), we focus on clear concepts rather than rote memorisation.</p>
@@ -704,7 +705,7 @@ function about(){
   <section class="ref-sec ab-live-highlight" id="live-app" aria-labelledby="ab-live-title">
     <div class="wrap ab-live-box">
       <div class="ab-live-copy">
-        <span class="ab-live-pill"><i class="fa-solid fa-video" aria-hidden="true"></i> Highlight · Live Classes on App</span>
+        <span class="ab-live-pill"><img class="app-icon app-icon-xs" src="assets/app-icon.svg" alt="" width="22" height="22"> Highlight · Live Classes on App</span>
         <h2 id="ab-live-title">Live Interactive Classes on the Prisanavi Classes App</h2>
         <p>Alongside classroom teaching, we are bringing <strong>live interactive classes directly to the Prisanavi Classes mobile app</strong> so students can learn smoothly from home without missing a single topic. In every live session, teachers walk through derivations, graphs and numericals step by step while answering doubts in real time, and each lesson is backed by structured <strong>study material, chapter notes and Daily Practice Papers (DPPs)</strong> for consistent revision across Classes 9–12, UP Board, CBSE, ICSE, JEE Main and NEET.</p>
         <div class="ab-live-actions">
@@ -747,7 +748,7 @@ function about(){
     <div class="wrap">
       <div class="ref-head"><h2>Message from the Director</h2></div>
       <div class="ab-director">
-        <div class="ab-director-img">${photo(1,'Teacher explaining Physics concepts at the chalkboard')}</div>
+        <div class="ab-director-img">${photo(1,'Teacher explaining Physics concepts on a digital board')}</div>
         <blockquote class="ab-director-quote">
           <p>“Our belief is simple—with the right guidance, consistent Daily Practice Papers and a supportive environment, every student can master Physics, Chemistry and Maths. We are committed to delivering quality teaching, personal attention and live learning experiences that help every learner move closer to their goals.”</p>
           <footer>— Director, Prisanavi Classes</footer>
@@ -788,8 +789,8 @@ function about(){
       <div class="ref-head"><h2>Our Expert Faculty</h2><p>A team of experienced and dedicated faculty focused on concept clarity and student success.</p></div>
       <div class="ab-fac-row">
         <div class="ab-fac-card">${photo(3,'Mathematics Faculty teaching online') }<div><h3>Mathematics Faculty</h3><span>Algebra, Geometry &amp; Calculus</span></div></div>
-        <div class="ab-fac-card">${photo(1,'Physics Faculty explaining formulas on chalkboard') }<div><h3>Physics Faculty</h3><span>Mechanics, Optics &amp; Electricity</span></div></div>
-        <div class="ab-fac-card">${photo(11,'Chemistry Faculty writing formulas on the chalkboard') }<div><h3>Chemistry Faculty</h3><span>Physical, Organic &amp; Inorganic</span></div></div>
+        <div class="ab-fac-card">${photo(1,'Physics Faculty explaining a graph on a digital board') }<div><h3>Physics Faculty</h3><span>Mechanics, Optics &amp; Electricity</span></div></div>
+        <div class="ab-fac-card">${photo(11,'Chemistry Faculty teaching on a digital screen') }<div><h3>Chemistry Faculty</h3><span>Physical, Organic &amp; Inorganic</span></div></div>
       </div>
     </div>
   </section>
@@ -1010,7 +1011,7 @@ function setupCoursesPage(){
 
     empty.hidden = matched.length > 0;
     grid.innerHTML = matched.map(({c,i})=>`<div class="crs-card">
-      <span class="crs-badge">${c[5]}</span>
+      <div class="crs-top"><span class="crs-badge">${c[5]}</span><span class="crs-art">${courseArt(i)}</span></div>
       <h3>${c[0]}</h3>
       <p>${c[3]}</p>
       <div class="crs-meta">
@@ -1125,7 +1126,7 @@ function aboutMore(){
         ['Change one condition','What happens if you double both mass and force? Dividing 12 N by 4 kg gives 3 m/s². The acceleration stays the same as in the original 2 kg case.']
       ])}
     </div>
-    ${photo(6,'Student working through equations at the chalkboard')}
+    ${photo(18,'A student writing answers in a practice paper')}
   </section>`+
   featureRows('For parents','A weekly conversation about progress',[
     ['Ask for an explanation','Choose one diagram from the notebook. Ask the student to explain each label and predict what would change if one value doubled.','','fa-solid fa-comment-dots'],
@@ -1188,9 +1189,9 @@ function galleryMore(){
     <h2>Questions behind the pictures</h2>
     <div class="grid">
       ${[
-        [6,'Why does the last ball swing?','A collision transfers momentum through the row. With little energy lost, releasing one ball usually sends one ball out at the other end.'],
-        [8,'How do models help in Chemistry?','Counting bonds on a physical model makes molecular shape easier to remember than memorising a flat drawing alone.'],
-        [10,'Why sketch graphs first?','Drawing a quick parabola or triangle before solving reveals sign errors and gives you a visual sanity check for your final answer.']
+        [17,'Why does the last ball swing?','A collision transfers momentum through the row. With little energy lost, releasing one ball usually sends one ball out at the other end.'],
+        [23,'How do models help in Chemistry?','Counting bonds on a physical model makes molecular shape easier to remember than memorising a flat drawing alone.'],
+        [19,'Why sketch graphs first?','Drawing a quick parabola or triangle before solving reveals sign errors and gives you a visual sanity check for your final answer.']
       ].map(([i,t,d])=>`<div class="tile gallery-tile">
         <button type="button" data-image="${i}" style="width:100%"><div class="tile-media">${photo(i,scenes[i][1])}</div><h3>${t}</h3></button>
         <p style="margin:8px 4px 0">${d}</p>
