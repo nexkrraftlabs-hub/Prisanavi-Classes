@@ -676,3 +676,17 @@ header.scrolled #menu{border-color:#e4dcd3!important}
   .u-dig-app{grid-template-columns:1fr;padding-bottom:0}
   .u-phone{justify-self:center;transform:rotate(4deg) translateY(10px);margin:0 0 -40px}
 }
+
+/* ---- Mobile menu: undo header-bar styles that leak into the drawer ---- */
+header #drawer .brand,header.scrolled #drawer .brand,body.has-photo-hero header:not(.scrolled) #drawer .brand{
+  background:transparent!important;padding:0!important;border-radius:0!important;align-self:center;animation:none
+}
+header #drawer .brand::before{display:none}
+header #drawer .drawer-nav a,header.scrolled #drawer .drawer-nav a{
+  color:var(--ink)!important;opacity:1!important;
+  text-transform:none;font-size:16px;letter-spacing:0;font-weight:500
+}
+header #drawer .drawer-nav a i{color:var(--red)}
+header #drawer .drawer-nav a[aria-current="page"]{color:var(--red)!important;background:var(--cream)}
+header #drawer .drawer-nav a::after,header #drawer .drawer-nav [aria-current]::after{display:none!important}
+header #drawer nav{animation:none}
