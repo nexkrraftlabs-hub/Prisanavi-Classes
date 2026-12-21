@@ -718,6 +718,7 @@ function expandPages(){
       $('#hl-desc').textContent = desc;
       $$('[data-hl]').forEach(b=>b.setAttribute('aria-pressed',b===dot));
     });
+    setupHeroCurveSlider();
   }
 
   if(page === 1) $('#live').insertAdjacentHTML('afterend',aboutMore());
@@ -802,4 +803,53 @@ function expandPages(){
       $('#inquiry').scrollIntoView({behavior:'smooth'});
     });
   }
+}
+
+function setupHeroCurveSlider(){
+  const slider = $('.hero-slider');
+  const track = $('.hero-track');
+  if(!slider || !track) return;
+  const cards = $$('.hero-track .hs-card');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let offset = 0;
+  let paused = false;
+  let lastTime = performance.now();
+
+  slider.addEventListener('mouseenter', () => { paused = true; });
+  slider.addEventListener('mouseleave', () => { paused = false; });
+  slider.addEventListener('focusin', () => { paused = true; });
+  slider.addEventListener('focusout', () => { paused = false; });
+
+  function updateCurve(){
+    const sWidth = slider.clientWidth || 1;
+    const sCenter = sWidth / 2;
+    const halfW = sCenter;
+
+    for(const card of cards){
+      const cCenter = card.offsetLeft + card.offsetWidth / 2 - offset;
+      const t = Math.max(-1.4, Math.min(1.4, (cCenter - sCenter) / halfW));
+      const t2 = t * t;
+      const rotY = -t * 28;        // Left cards tilt inward right; right cards tilt inward left
+      const transZ = t2 * 110;     // Outer edges pull closer; center curves inward
+      const scale = 0.86 + t2 * 0.14;
+      card.style.transform = `translateZ(${transZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+    }
+  }
+
+  function tick(now){
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    if(!paused && !reduceMotion){
+      const halfTrack = track.scrollWidth / 2;
+      if(halfTrack > 0){
+        offset = (offset + dt * 42) % halfTrack;
+        track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      }
+    }
+    updateCurve();
+    if(!reduceMotion) requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', updateCurve, {passive:true});
+  requestAnimationFrame(tick);
 }
