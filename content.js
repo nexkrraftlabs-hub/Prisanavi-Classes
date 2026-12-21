@@ -10,7 +10,9 @@ const mediaFiles = [
   'assets/7.jpg',
   'assets/8.jpg',
   'assets/9.jpg',
-  'assets/10.jpg'
+  'assets/10.jpg',
+  'assets/11.jpg',
+  'assets/12.jpg'
 ];
 
 const courses = [
@@ -109,7 +111,9 @@ const scenes = [
   ['Ready for revision','School books, pencils and a globe','Independent study'],
   ['Chemistry study desk','Glass flasks, molecular model and open textbook','Labs & materials'],
   ['Study material & DPPs','Printed chapter booklets and Daily Practice Papers','Labs & materials'],
-  ['Maths chalkboard room','Sunlit classroom with calculus graphs on the chalkboard','Classroom']
+  ['Maths chalkboard room','Sunlit classroom with calculus graphs on the chalkboard','Classroom'],
+  ['Chemistry faculty','Teacher explaining organic molecular structure at the board','Classroom'],
+  ['Collaborative Maths practice','Students solving geometry and algebra problems together','Classroom']
 ];
 
 const answers = {

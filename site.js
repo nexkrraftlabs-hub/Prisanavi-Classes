@@ -359,31 +359,59 @@ function studyCheck(){
 // Page Builders
 function home(){
   const available=/^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+/.test((config.playStore||'').trim());
-  return `<div class="hero-wrap"><div class="wrap">
-    <section class="hero">
-      <div class="copy">
-        <span class="eyebrow-pill"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Classes 9–12 · JEE Main · NEET</span>
-        <h1>Build Strong <br>Concepts. Ace <br><em>Your Exams.</em></h1>
-        <p>Physics, Chemistry &amp; Maths coaching for UP Board, CBSE and ICSE students—with live classes, structured study material and DPPs. ${available?'Download the Prisanavi Classes app on Google Play.':'The Prisanavi Classes app is coming soon to Google Play!'}</p>
-        <div class="hero-actions">
-          ${playBadge()}
-          ${button('courses.html','Explore courses','soft-btn','fa-solid fa-book-open')}
-        </div>
-        <div class="hero-meta">
-          <span>Live interactive classes</span>
-          <span>Chapter notes &amp; DPPs</span>
-          <span>Board &amp; entrance prep</span>
+  const heroSlides = [
+    [11,'Chemistry Faculty','Molecular concepts'],
+    [0,'Focused Practice','Daily papers'],
+    [1,'Physics Faculty','Board & numericals'],
+    [12,'Peer Problem Solving','Maths study group'],
+    [3,'Live Online Classes','Learn from home'],
+    [2,'Concept Discussions','Classes 9–12'],
+    [10,'Sunlit Classrooms','Visual teaching']
+  ];
+  const renderSlides = (dup=false) => heroSlides.map(([imgIdx,label,sub],i)=>`<button type="button" class="hs-card hs-v${i}" data-image="${imgIdx}" ${dup?'aria-hidden="true" tabindex="-1"':`aria-label="Preview ${label}: ${sub}"`}>
+      ${photo(imgIdx,label,'eager')}
+      <span class="hs-label"><strong>${label}</strong><small>${sub}</small></span>
+    </button>`).join('');
+
+  return `<div class="hero-wrap hero-centered">
+    <div class="wrap hero-head">
+      <span class="hero-pill-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Classes 9–12 · JEE Main · NEET</span>
+      <div class="hero-title-row">
+        <svg class="hero-doodle-left" viewBox="0 0 42 36" fill="none" aria-hidden="true"><path d="M18 30C16 20 12 12 4 6M32 30C29 18 24 10 18 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h1>Build Strong Concepts<br>Ace <em>Your Exams.</em></h1>
+        <div class="hero-doodle-right" aria-hidden="true">
+          <span>Live Classes<br>&amp; DPPs</span>
+          <svg viewBox="0 0 72 52" fill="none"><path d="M6 6C34 4 58 20 62 44M62 44L51 36M62 44L68 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
       </div>
-      <div class="collage">${photo(0,'Student working through a practice paper','eager')}${photo(1,'Teacher explaining Physics','eager')}${photo(2,'Students studying together','eager')}</div>
-    </section>
-    <div class="highlights">
-      <div class="highlight-item"><strong><i class="fa-solid fa-atom" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>Physics, Chemistry &amp; Maths</strong><span>Core focus subjects for school &amp; competitive exams</span></div>
-      <div class="highlight-item"><strong><i class="fa-solid fa-layer-group" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>Classes 9, 10, 11 &amp; 12</strong><span>Foundation building through board exam mastery</span></div>
-      <div class="highlight-item"><strong><i class="fa-solid fa-bolt" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>JEE Main, NEET &amp; Crash</strong><span>Timed revision; NEET covers Physics &amp; Chemistry</span></div>
-      <div class="highlight-item"><strong><i class="fa-solid fa-school" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>UP Board · CBSE · ICSE</strong><span>Aligned with school textbooks, including ISC 11–12</span></div>
+      <p class="hero-sub">Physics, Chemistry &amp; Maths coaching for UP Board, CBSE and ICSE students—with live classes, structured study material and DPPs. ${available?'Download the Prisanavi Classes app on Google Play.':'The Prisanavi Classes app is coming soon to Google Play!'}</p>
     </div>
-  </div></div>
+
+    <div class="hero-slider" aria-label="Teachers and students gallery slider">
+      <div class="hero-track">
+        ${renderSlides(false)}
+        ${renderSlides(true)}
+      </div>
+    </div>
+
+    <div class="wrap hero-cta-block">
+      <div class="hero-cta-note" aria-hidden="true">
+        <span>${available?'Get the App':'App Coming Soon'}</span>
+        <svg viewBox="0 0 44 26" fill="none"><path d="M4 20C14 20 26 14 38 6M38 6L28 5M38 6L34 16" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="hero-cta-halo">${playBadge()}</div>
+      ${button('courses.html','Explore Courses','soft-btn','fa-solid fa-book-open')}
+    </div>
+
+    <div class="wrap">
+      <div class="highlights">
+        <div class="highlight-item"><strong><i class="fa-solid fa-atom" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>Physics, Chemistry &amp; Maths</strong><span>Core focus subjects for school &amp; competitive exams</span></div>
+        <div class="highlight-item"><strong><i class="fa-solid fa-layer-group" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>Classes 9, 10, 11 &amp; 12</strong><span>Foundation building through board exam mastery</span></div>
+        <div class="highlight-item"><strong><i class="fa-solid fa-bolt" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>JEE Main, NEET &amp; Crash</strong><span>Timed revision; NEET covers Physics &amp; Chemistry</span></div>
+        <div class="highlight-item"><strong><i class="fa-solid fa-school" style="color:var(--green);margin-right:7px" aria-hidden="true"></i>UP Board · CBSE · ICSE</strong><span>Aligned with school textbooks, including ISC 11–12</span></div>
+      </div>
+    </div>
+  </div>
   ${catalog(true)}
   <section class="wrap latest">${heading('Latest Stories & Study Guides',button('blog.html','Read more articles','outline','fa-solid fa-newspaper'))}<div class="stories">${stories.slice(0,4).map(story).join('')}</div></section>
   ${highlightsShowcase()}
