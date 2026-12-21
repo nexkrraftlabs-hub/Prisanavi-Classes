@@ -80,7 +80,7 @@ drawer.onclick = e => {
 };
 
 // Big Wireframe Footer + Quick Inquiry Banner
-const inboxBanner = (page === 1 || page === 6) ? '' : `<section class="inbox-banner" aria-label="Quick course question">
+const inboxBanner = (page === 1 || page === 2 || page === 6) ? '' : `<section class="inbox-banner" aria-label="Quick course question">
   <div class="wrap">
     <h2>Get Course Guidance &amp; Batch Updates</h2>
     <p>Have a question about Classes 9–12, JEE Main, NEET, fees, live classes or study material? Start your inquiry right here.</p>
@@ -833,6 +833,239 @@ function about(){
   </section>`;
 }
 
+function coursesPage(){
+  const waReady = /^[1-9]\d{7,14}$/.test((config.whatsapp || '').replace(/\D/g, ''));
+  return `<div class="ab-banner">
+    <div class="wrap">
+      <h1>Our Courses</h1>
+      <p>Explore our comprehensive range of courses for Classes 9–12, UP Board, CBSE, ICSE/ISC, JEE Main, NEET and Physics crash revision.</p>
+      <div class="ab-crumb" style="margin:12px 0 0"><a href="index.html">Home</a> <span>/</span> Courses</div>
+    </div>
+  </div>
+
+  <section class="ref-sec" id="find-course">
+    <div class="wrap">
+      <div class="ref-head"><h2>Find Your Course</h2><p>Search, filter and explore courses designed for every stage of your academic journey.</p></div>
+      <div class="crs-toolbar">
+        <div class="crs-search-wrap">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="crs-search" class="form-control" placeholder="Search courses (e.g. JEE, NEET, Class 10, UP Board…)" aria-label="Search courses">
+        </div>
+        <select id="crs-subject" class="form-select" aria-label="Filter by subject">
+          <option value="all">Subjects: All</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Maths">Maths</option>
+          <option value="Science">Science (9–10)</option>
+        </select>
+        <select id="crs-mode" class="form-select" aria-label="Filter by board or type">
+          <option value="all">Type: All Courses</option>
+          <option value="Crash">Crash Courses</option>
+          <option value="Foundation">Classes 9–10</option>
+          <option value="Senior">Classes 11–12</option>
+          <option value="Board">Board Aligned</option>
+        </select>
+      </div>
+      <div class="crs-tabs" role="tablist" aria-label="Course categories">
+        <button type="button" data-crs-tab="All" aria-pressed="true">All Courses</button>
+        <button type="button" data-crs-tab="Crash Courses" aria-pressed="false">Crash Courses</button>
+        <button type="button" data-crs-tab="School" aria-pressed="false">School Coaching</button>
+        <button type="button" data-crs-tab="Board Courses" aria-pressed="false">Board Courses</button>
+      </div>
+      <div class="crs-grid" id="crs-grid" aria-live="polite"></div>
+      <p id="crs-empty" hidden style="text-align:center;color:var(--muted);margin-top:24px;font-weight:600">No courses match your search. Clear filters to view all 10 courses.</p>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="batches">
+    <div class="wrap">
+      <div class="ref-head" style="text-align:left"><h2>Upcoming Batches</h2><p>Check our upcoming batches and request timings and start dates via our admission form.</p></div>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Class / Exam</th>
+              <th>Start Date</th>
+              <th>Mode</th>
+              <th>Subjects</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>JEE Main Crash Course</strong></td><td>JEE Aspirants</td><td>To Be Announced</td><td>Live on App &amp; Offline</td><td>Physics, Chemistry &amp; Maths</td><td><a class="ref-enroll-btn" href="contact.html?course=0#admission">Enquire</a></td></tr>
+            <tr><td><strong>NEET Crash Course</strong></td><td>NEET Aspirants</td><td>To Be Announced</td><td>Live on App &amp; Offline</td><td>Physics &amp; Chemistry</td><td><a class="ref-enroll-btn" href="contact.html?course=1#admission">Enquire</a></td></tr>
+            <tr><td><strong>Physics Crash Course</strong></td><td>Classes 11 &amp; 12</td><td>To Be Announced</td><td>Live on App &amp; Offline</td><td>Complete Physics Revision</td><td><a class="ref-enroll-btn" href="contact.html?course=2#admission">Enquire</a></td></tr>
+            <tr><td><strong>Class 9–10 Foundation</strong></td><td>Classes 9 &amp; 10</td><td>To Be Announced</td><td>Live on App &amp; Offline</td><td>Science (P/C) &amp; Maths</td><td><a class="ref-enroll-btn" href="contact.html?course=3#admission">Enquire</a></td></tr>
+            <tr><td><strong>Class 11–12 PCM</strong></td><td>Classes 11 &amp; 12</td><td>To Be Announced</td><td>Live on App &amp; Offline</td><td>Physics, Chemistry &amp; Maths</td><td><a class="ref-enroll-btn" href="contact.html?course=6#admission">Enquire</a></td></tr>
+            <tr><td><strong>UP Board / CBSE / ICSE</strong></td><td>Classes 9–12</td><td>To Be Announced</td><td>Live on App &amp; Offline</td><td>Board-Aligned PCM / Science</td><td><a class="ref-enroll-btn" href="contact.html?course=8#admission">Enquire</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="whats-included">
+    <div class="wrap">
+      <div class="ref-head" style="text-align:left"><h2>What You Get With Every Course</h2><p>A holistic learning experience designed for better understanding, consistent practice and real progress.</p></div>
+      <div class="ref-grid-3">
+        <div class="ref-card"><h3><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Expert Teaching</h3><p>Learn from dedicated faculty with a clear, concept-focused visual approach.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-book-open" aria-hidden="true"></i> Study Material</h3><p>Well-structured, exam-oriented chapter notes, derivations and worked examples.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Daily Practice Papers</h3><p>Topic-wise DPPs and mixed revision sheets to strengthen preparation daily.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-video" aria-hidden="true"></i> Live Classes on App</h3><p>Attend interactive live lessons on the forthcoming Prisanavi Classes app.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-comments" aria-hidden="true"></i> Doubt Sessions</h3><p>Dedicated doubt-clearing discussions to remove the exact step where you got stuck.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-compass" aria-hidden="true"></i> Personal Guidance</h3><p>Individual academic support to balance school boards and entrance exam goals.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="how-to-enroll">
+    <div class="wrap">
+      <div class="ref-head" style="text-align:left"><h2>How to Enroll</h2><p>A simple and quick process to get started with the right course.</p></div>
+      <div class="crs-enroll-flow">
+        <div class="crs-step"><span class="crs-step-num">1</span><div><h3>Choose a Course</h3><p>Explore our courses and select the one that fits your class and goal.</p></div></div>
+        <span class="ab-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        <div class="crs-step"><span class="crs-step-num">2</span><div><h3>Submit Enquiry</h3><p>Share your details through the enquiry form or Enquire button.</p></div></div>
+        <span class="ab-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        <div class="crs-step"><span class="crs-step-num">3</span><div><h3>Get Guidance</h3><p>Ask about batch timings, live classes, study material and fees.</p></div></div>
+        <span class="ab-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        <div class="crs-step"><span class="crs-step-num">4</span><div><h3>Confirm Admission</h3><p>Complete the institute confirmation process and start learning.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec" id="courses-faq">
+    <div class="wrap ref-faq-wrap">
+      <div class="ref-head" style="text-align:left"><h2>Frequently Asked Questions</h2><p>Find answers to common questions about our courses, batches and admission process.</p></div>
+      <div class="ref-faq-box">
+        ${questions(answers['Courses & subjects'].concat(answers['Admissions'].slice(0,2)))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ref-sec ref-alt" id="counselling">
+    <div class="wrap">
+      <div class="ref-head"><h2>Need Help Choosing a Course?</h2><p>Ask for guidance based on your class, school board and target exam.</p></div>
+      <form class="ref-enquiry-form" id="crs-help-form" novalidate>
+        <div class="crs-help-row">
+          <input class="form-control" name="Name" required minlength="2" maxlength="70" placeholder="Your Name *" aria-label="Your Name">
+          <input class="form-control" name="Mobile" required type="tel" maxlength="16" placeholder="Your Mobile *" aria-label="Your Mobile">
+          <select class="form-select" name="Course" required aria-label="Select Course"><option value="">Select Course *</option>${courses.map(([t])=>`<option>${t}</option>`).join('')}</select>
+          <button type="submit" class="about-brief-btn" style="white-space:nowrap">Request Guidance</button>
+        </div>
+        <p class="ref-enq-note" id="crs-help-status" role="status">${waReady
+          ? 'Submitting opens your draft in WhatsApp so you can review and press Send.'
+          : 'Setup needed — configure the institute WhatsApp number in config.js to route requests.'}</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="ab-cta-band">
+    <div class="wrap">
+      <h2>Start Your Learning Journey</h2>
+      <p>Choose the right course, check upcoming batches and move closer to your academic goals.</p>
+      <div class="ab-cta-actions">
+        <a class="ab-cta-light" href="#batches">Explore Batches <i class="fa-solid fa-arrow-right" style="margin-left:6px" aria-hidden="true"></i></a>
+        <a class="ab-cta-outline" href="contact.html#admission">Contact Us</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function setupCoursesPage(){
+  const grid = $('#crs-grid');
+  const empty = $('#crs-empty');
+  const search = $('#crs-search');
+  const subj = $('#crs-subject');
+  const mode = $('#crs-mode');
+  const tabs = $$('[data-crs-tab]');
+  let activeTab = 'All';
+
+  const tabMatches = (i, tab) => {
+    if(tab === 'All') return true;
+    if(tab === 'Crash Courses') return i <= 2;
+    if(tab === 'School') return i >= 3 && i <= 6;
+    if(tab === 'Board Courses') return i >= 7;
+    return true;
+  };
+
+  function render(){
+    const q = search.value.trim().toLowerCase();
+    const s = subj.value.toLowerCase();
+    const m = mode.value.toLowerCase();
+    const matched = courses.map((c,i)=>({c,i})).filter(({c,i})=>{
+      if(!tabMatches(i, activeTab)) return false;
+      const hay = `${c[0]} ${c[1]} ${c[3]} ${c[5]} ${c[6].join(' ')}`.toLowerCase();
+      if(q && !hay.includes(q)) return false;
+      if(s !== 'all' && !hay.includes(s)) return false;
+      if(m === 'crash' && i > 2) return false;
+      if(m === 'foundation' && !(i === 3 || i === 4)) return false;
+      if(m === 'senior' && !(i === 5 || i === 6)) return false;
+      if(m === 'board' && i < 7) return false;
+      return true;
+    });
+
+    empty.hidden = matched.length > 0;
+    grid.innerHTML = matched.map(({c,i})=>`<div class="crs-card">
+      <span class="crs-badge">${c[5]}</span>
+      <h3>${c[0]}</h3>
+      <p>${c[3]}</p>
+      <div class="crs-meta">
+        <div><strong>Subjects:</strong> ${c[1]}</div>
+        <div><strong>Mode:</strong> Live on App &amp; Classroom</div>
+      </div>
+      <div class="crs-actions">
+        <button type="button" class="crs-btn-primary" data-course="${i}">View Details</button>
+        <a class="crs-btn-link" href="contact.html?course=${i}#admission">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>`).join('');
+  }
+
+  tabs.forEach(tab=>tab.onclick=()=>{
+    activeTab = tab.dataset.crsTab;
+    tabs.forEach(b=>b.setAttribute('aria-pressed',b===tab));
+    render();
+  });
+  search.oninput = render;
+  subj.onchange = render;
+  mode.onchange = render;
+  render();
+
+  function deepLink(){
+    const match = location.hash.match(/^#course-([0-9]+)$/);
+    if(match && courses[+match[1]]) showCourse(+match[1]);
+  }
+  window.addEventListener('hashchange',deepLink);
+  deepLink();
+
+  const helpForm = $('#crs-help-form');
+  if(helpForm){
+    const statusEl = $('#crs-help-status');
+    const waDigits = (config.whatsapp || '').replace(/\D/g, '');
+    const waReady = /^[1-9]\d{7,14}$/.test(waDigits);
+    const validateHelp = () => {
+      const {Name, Mobile} = helpForm.elements;
+      Name.setCustomValidity(/\p{L}/u.test(Name.value) && Name.value.trim().length >= 2 ? '' : 'Please enter your name.');
+      Mobile.setCustomValidity(/^(?:\+?91)?[6-9]\d{9}$/.test(Mobile.value.replace(/[\s-]/g,'')) ? '' : 'Enter a valid 10-digit Indian mobile number.');
+    };
+    helpForm.oninput = validateHelp;
+    helpForm.onsubmit = e => {
+      e.preventDefault();
+      validateHelp();
+      helpForm.classList.add('was-validated');
+      if(!helpForm.reportValidity()) return;
+      if(!waReady){
+        statusEl.textContent = 'Form validated, but nothing was sent. Setup needed — add the institute WhatsApp number in config.js.';
+        return;
+      }
+      const lines = ['Course Guidance Request — Prisanavi Classes'];
+      for(const [k,v] of new FormData(helpForm)) if(v.trim()) lines.push(`${k}: ${v.trim()}`);
+      window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener,noreferrer');
+      statusEl.textContent = 'Draft opened in WhatsApp. Press Send there to complete your request.';
+    };
+  }
+}
+
 function gallery(){
   return intro(
     'Learning in pictures',
@@ -1056,21 +1289,7 @@ function expandPages(){
 
   if(page === 1) return;
 
-  if(page === 2){
-    $('.catalog').insertAdjacentHTML('afterend',compareCourses());
-    $('.intro .wrap').insertAdjacentHTML('beforeend',`<div class="intro-actions">${button('#compare','Compare courses','solid','fa-solid fa-scale-balanced')}${button('#boards','Board guide','outline','fa-solid fa-school')}</div>`);
-    $$('.comparison select').forEach(select=>{
-      select.onchange = () => {
-        const [title,subject,,description,task,badge,tags] = courses[select.value];
-        select.parentElement.nextElementSibling.innerHTML = `<small>${badge} · ${subject}</small>
-          <p>${description}</p>
-          <div class="modal-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">${tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
-          <h3>Sample task</h3><p>${task}</p>
-          <button type="button" class="pill outline" data-course="${select.value}" aria-label="View ${title}">View full details ${arrow}</button>`;
-      };
-      select.onchange();
-    });
-  }
+  if(page === 2) return setupCoursesPage();
 
   if(page === 3){
     $('#live').insertAdjacentHTML('beforebegin',galleryMore());

@@ -2457,3 +2457,165 @@ img,svg,iframe,video{max-width:100%}
   .bar .pill{display:none!important}
   .nav-right{gap:8px;margin-left:auto}
 }
+
+/* === Courses Page Full Reference Layout === */
+.crs-toolbar{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:14px;
+  margin-bottom:18px;
+}
+.crs-search-wrap{position:relative}
+.crs-search-wrap i{
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#64748b;
+  font-size:14px;
+  pointer-events:none;
+}
+.crs-search-wrap .form-control{padding-left:40px;margin-top:0}
+.crs-toolbar .form-select{margin-top:0}
+.crs-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1.5px solid #cbd5e1;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:28px;
+  background:#fff;
+}
+.crs-tabs button{
+  padding:12px 14px;
+  text-align:center;
+  font-size:14.5px;
+  font-weight:700;
+  color:#072347;
+  border-right:1px solid #cbd5e1;
+  transition:background .16s ease,color .16s ease;
+}
+.crs-tabs button:last-child{border-right:none}
+.crs-tabs button:hover{background:#f1f5f9}
+.crs-tabs button[aria-pressed=true]{background:#072347;color:#fff}
+.crs-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.crs-card{
+  background:#fff;
+  border:1.5px solid #cbd5e1;
+  border-radius:12px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.crs-card:hover{
+  border-color:#072347;
+  box-shadow:0 12px 26px rgba(7,35,71,.08);
+  transform:translateY(-2px);
+}
+.crs-badge{
+  align-self:flex-start;
+  font-size:12px;
+  font-weight:750;
+  background:#e2efff;
+  color:#072347;
+  padding:4px 12px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.crs-card h3{color:#072347;font-size:19.5px;font-weight:820;margin-bottom:8px}
+.crs-card>p{color:#475569;font-size:14.5px;line-height:1.5;margin:0 0 14px}
+.crs-meta{
+  font-size:13.5px;
+  color:#334155;
+  display:grid;
+  gap:4px;
+  padding-top:10px;
+  border-top:1px solid #e2e8f0;
+  margin-bottom:18px;
+}
+.crs-actions{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.crs-btn-primary{
+  background:#072347;
+  color:#fff;
+  padding:9px 18px;
+  border-radius:7px;
+  font-size:13.5px;
+  font-weight:700;
+  transition:background .16s ease;
+}
+.crs-btn-primary:hover{background:var(--green);color:#fff}
+.crs-btn-link{
+  color:#072347;
+  font-size:14px;
+  font-weight:750;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.crs-btn-link:hover{color:var(--green);text-decoration:underline}
+
+/* How to Enroll 4-Step Flow */
+.crs-enroll-flow{
+  display:flex;
+  align-items:stretch;
+  gap:10px;
+}
+.crs-step{
+  flex:1;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:#fff;
+  border:1.5px solid #cbd5e1;
+  border-radius:12px;
+  padding:18px 14px;
+}
+.crs-step-num{
+  width:30px;
+  height:30px;
+  min-width:30px;
+  border-radius:50%;
+  background:#072347;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:13.5px;
+  font-weight:800;
+}
+.crs-step h3{color:#072347;font-size:15.5px;font-weight:800;margin-bottom:4px}
+.crs-step p{color:#475569;font-size:13.5px;margin:0;line-height:1.45}
+
+/* Need Help Counselling Row */
+.crs-help-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.1fr auto;
+  gap:14px;
+  align-items:center;
+}
+.crs-help-row .form-control,.crs-help-row .form-select{margin-top:0}
+
+@media(max-width:980px){
+  .crs-grid{grid-template-columns:repeat(2,1fr)}
+  .crs-toolbar{grid-template-columns:1fr 1fr}
+  .crs-search-wrap{grid-column:1/-1}
+  .crs-enroll-flow{flex-direction:column}
+  .crs-help-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .crs-grid,.crs-toolbar,.crs-help-row{grid-template-columns:1fr}
+  .crs-tabs{grid-template-columns:repeat(2,1fr)}
+  .crs-tabs button{border-bottom:1px solid #cbd5e1}
+  .crs-tabs button:nth-child(2n){border-right:none}
+  .crs-tabs button:nth-child(n+3){border-bottom:none}
+}

@@ -135,14 +135,12 @@ function setupForms(){
 $('#main').innerHTML = [
   home,
   about,
-  () => intro('Our Courses','Compare school coaching, board preparation and short revision courses. Choose any course to inspect its focus areas, try a practice task and request admission.') + catalog() + faqBlock(),
+  coursesPage,
   gallery,
   blog,
   faq,
   contact
 ][page]();
-
-if(page === 2) setupCourses();
 
 if(page === 3){
   bindFilters(name => {
