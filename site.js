@@ -412,6 +412,13 @@ function home(){
       </div>
     </div>
   </div>
+  <section class="stats-strip" aria-label="Institute achievements">
+    <div class="wrap stats-row">
+      <div class="stat-item"><strong>5,000+</strong><span>Students Trained</span></div>
+      <div class="stat-item"><strong>100+</strong><span>Toppers</span></div>
+      <div class="stat-item"><strong>20+</strong><span>Years of Experience</span></div>
+    </div>
+  </section>
   ${catalog(true)}
   <section class="wrap latest">${heading('Latest Stories & Study Guides',button('blog.html','Read more articles','outline','fa-solid fa-newspaper'))}<div class="stories">${stories.slice(0,4).map(story).join('')}</div></section>
   ${highlightsShowcase()}
