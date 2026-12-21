@@ -2909,3 +2909,11 @@ footer::before{
 .ab-crumb a{color:var(--gold);text-decoration:none}
 .ab-crumb a:hover{color:#ffd978}
 .ab-banner p{color:#cfe6dc}
+
+/* Footer contact list */
+.foot-contact{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.foot-contact li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.foot-contact i{color:var(--green);margin-top:3px;width:16px;flex:none;text-align:center}
+.foot-big .foot-contact a:not(.brand):not(.foot-icon-link){color:var(--ink);font-weight:550;display:inline;margin:0;padding:0;font-size:inherit}
+.foot-contact a:hover{color:var(--green)}
+.loc-row p a{color:var(--green);font-weight:650}

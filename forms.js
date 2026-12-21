@@ -3,6 +3,13 @@ const ready = /^[1-9]\d{7,14}$/.test(whatsappDigits);
 const addressText = (config.address || '').trim();
 const landmarkText = (config.landmark || '').trim();
 const timingsText = (config.timings || '').trim();
+const phoneText = (config.phone || '').trim();
+const phoneHref = phoneText.replace(/[^\d+]/g, '');
+const emailText = (config.email || '').trim();
+const mapQuery = (config.mapQuery || '').trim() || addressText;
+const mapLink = /^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.[a-z.]+\/maps)\//.test((config.mapLink||'').trim())
+  ? config.mapLink.trim()
+  : (mapQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}` : '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function field(label,name,options,extra='',required=true){
@@ -43,10 +50,10 @@ function contact(){
   )+
   `<section class="wrap contact-strip" aria-label="Quick contact options">
     ${[
-      ['fa-brands fa-whatsapp','WhatsApp',ready?`+${whatsappDigits}`:'Number coming soon',ready?`https://wa.me/${whatsappDigits}`:'#inquiry',ready?'Chat with us':'Use the form below'],
-      ['fa-solid fa-location-dot','Visit us',addressText||'Address coming soon','#location','See on map'],
-      ['fa-solid fa-clock','Class hours',timingsText||'Ask via inquiry form','#inquiry','Ask a question'],
-      ['fa-solid fa-file-signature','Admissions','Classes 9–12 · JEE · NEET','#admission','Apply now']
+      ['fa-brands fa-whatsapp','WhatsApp',ready?(phoneText||`+${whatsappDigits}`):'Number coming soon',ready?`https://wa.me/${whatsappDigits}`:'#inquiry',ready?'Chat with us':'Use the form below'],
+      ['fa-solid fa-phone','Call us',phoneText||'Number coming soon',phoneText?`tel:${phoneHref}`:'#inquiry',phoneText?'Call now':'Use the form below'],
+      ['fa-solid fa-envelope','Email',emailText||'Email coming soon',emailText?`mailto:${emailText}`:'#inquiry',emailText?'Write to us':'Use the form below'],
+      ['fa-solid fa-location-dot','Visit us',landmarkText||addressText||'Address coming soon','#location','See on map']
     ].map(([icon,label,value,href,cta])=>`<a class="cs-card" href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener noreferrer"':''}>
       <span class="cs-icon"><i class="${icon}" aria-hidden="true"></i></span>
       <span class="cs-label">${label}</span>
@@ -63,8 +70,8 @@ function contact(){
     </div>
     <div class="location-grid">
       <div class="map-card">
-        ${addressText
-          ? `<iframe title="Prisanavi Classes location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(addressText)}&amp;output=embed"></iframe>`
+        ${mapQuery
+          ? `<iframe title="Prisanavi Classes location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&amp;z=17&amp;output=embed"></iframe>`
           : `<div class="mapempty"><div class="mapempty-inner">
               <div class="mapempty-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></div>
               <h3>Map coming soon</h3>
@@ -84,8 +91,12 @@ function contact(){
           <small><i class="fa-solid fa-clock" aria-hidden="true"></i>Office / class hours</small>
           <p id="timings-display" class="${timingsText?'':'is-empty'}"></p>
         </div>
-        ${addressText
-          ? `<a class="pill outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(addressText)}"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Open in Google Maps ${arrow}</a>`
+        ${phoneText||emailText ? `<div class="loc-row">
+          <small><i class="fa-solid fa-headset" aria-hidden="true"></i>Phone &amp; email</small>
+          <p>${phoneText?`<a href="tel:${esc(phoneHref)}">${esc(phoneText)}</a>`:''}${phoneText&&emailText?'<br>':''}${emailText?`<a href="mailto:${esc(emailText)}">${esc(emailText)}</a>`:''}</p>
+        </div>` : ''}
+        ${mapLink
+          ? `<a class="pill solid" target="_blank" rel="noopener noreferrer" href="${esc(mapLink)}"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Get directions ${arrow}</a>`
           : ''}
       </div>
     </div>

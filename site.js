@@ -88,6 +88,11 @@ $('footer').innerHTML = `${inboxBanner}
     <div>
       ${logo}
       <p>Dedicated Physics, Chemistry &amp; Maths coaching for Classes 9–12, JEE Main and NEET—combining live interactive classes, structured study material and Daily Practice Papers.</p>
+      <ul class="foot-contact">
+        ${(config.phone||'').trim()?`<li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:${config.phone.replace(/[^\d+]/g,'')}">${config.phone.trim()}</a></li>`:''}
+        ${(config.email||'').trim()?`<li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:${config.email.trim()}">${config.email.trim()}</a></li>`:''}
+        ${(config.address||'').trim()?`<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><a href="contact.html#location">${config.address.trim()}</a></li>`:''}
+      </ul>
       <span class="foot-icons-label">Quick Navigation</span>
       <div class="foot-icons">
         <a class="foot-icon-link" href="courses.html" title="Courses" aria-label="Courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i></a>
@@ -358,7 +363,7 @@ function homeExtraSections(){
       <div class="ref-head"><h2 id="why-title">Why Choose Us</h2><p>A trusted choice for focused, effective and result-oriented preparation.</p></div>
       <div class="ref-grid-3">
         <div class="ref-card"><h3><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Expert Faculty</h3><p>Learn from dedicated teachers who explain every concept visually and step by step.</p></div>
-        <div class="ref-card"><h3><i class="fa-solid fa-award" aria-hidden="true"></i> 20+ Years Experience</h3><p>Over two decades of guiding 5,000+ students and 100+ toppers across boards and entrance exams.</p></div>
+        <div class="ref-card"><h3><i class="fa-solid fa-award" aria-hidden="true"></i> Faculty with 20+ Years</h3><p>Our teachers bring over two decades of experience, having guided 5,000+ students and 100+ toppers across boards and entrance exams.</p></div>
         <div class="ref-card"><h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Structured Learning</h3><p>Well-planned chapter sequence aligned with UP Board, CBSE and ICSE / ISC textbooks.</p></div>
         <div class="ref-card"><h3><i class="fa-solid fa-user-check" aria-hidden="true"></i> Personal Attention</h3><p>Dedicated doubt support so every student fixes the exact step where they got stuck.</p></div>
         <div class="ref-card"><h3><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Regular Practice (DPPs)</h3><p>Daily Practice Papers, chapter notes and timed mixed sets for exam readiness.</p></div>
@@ -396,7 +401,7 @@ function homeExtraSections(){
       <div class="ref-results-grid">
         <div class="ref-result-card"><strong>5,000+</strong><span>Students Trained</span></div>
         <div class="ref-result-card"><strong>100+</strong><span>Toppers &amp; Merit Holders</span></div>
-        <div class="ref-result-card"><strong>20+ Yrs</strong><span>Teaching Experience</span></div>
+        <div class="ref-result-card"><strong>20+ Yrs</strong><span>Faculty Experience</span></div>
         <div class="ref-result-card"><strong>9–12</strong><span>Boards, JEE &amp; NEET</span></div>
       </div>
     </div>
@@ -515,7 +520,7 @@ function homeExtraSections(){
 
   <section class="ref-sec" id="home-location" aria-labelledby="hl-loc-title">
     <div class="wrap">
-      <div class="ref-head"><h2 id="hl-loc-title">Contact &amp; Location</h2><p>Use the forms for inquiries or visit our institute once location details are configured.</p></div>
+      <div class="ref-head"><h2 id="hl-loc-title">Contact &amp; Location</h2><p>Visit the institute in Malhaur, Lucknow, or reach us on call and WhatsApp.</p></div>
       <div class="location-grid">
         <div class="location-card">
           <div class="loc-row">
@@ -526,15 +531,23 @@ function homeExtraSections(){
             <small><i class="fa-solid fa-signs-post" aria-hidden="true"></i> Landmark / Directions</small>
             <p class="${landmark?'':'is-empty'}">${landmark || 'Optional — add landmark in config.js.'}</p>
           </div>
-          <div class="loc-row">
+          ${timings ? `<div class="loc-row">
             <small><i class="fa-solid fa-clock" aria-hidden="true"></i> Timings</small>
-            <p class="${timings?'':'is-empty'}">${timings || 'Optional — add class/office hours in config.js.'}</p>
-          </div>
+            <p>${timings}</p>
+          </div>` : ''}
+          ${(config.phone||'').trim() ? `<div class="loc-row">
+            <small><i class="fa-solid fa-phone" aria-hidden="true"></i> Call / WhatsApp</small>
+            <p><a href="tel:${config.phone.replace(/[^\d+]/g,'')}">${config.phone.trim()}</a></p>
+          </div>` : ''}
+          ${(config.email||'').trim() ? `<div class="loc-row">
+            <small><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</small>
+            <p><a href="mailto:${config.email.trim()}">${config.email.trim()}</a></p>
+          </div>` : ''}
           <a class="about-brief-btn" href="contact.html#admission" style="align-self:flex-start">Open Full Contact &amp; Admission Page</a>
         </div>
         <div class="map-card">
           ${addr
-            ? `<iframe title="Prisanavi Classes location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(addr)}&amp;output=embed"></iframe>`
+            ? `<iframe title="Prisanavi Classes location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent((config.mapQuery||'').trim()||addr)}&amp;z=17&amp;output=embed"></iframe>`
             : `<div class="mapempty"><div class="mapempty-inner">
                 <div class="mapempty-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot" style="color:var(--green)"></i></div>
                 <h3>Map setup needed</h3>
@@ -606,7 +619,7 @@ function home(){
     <div class="wrap stats-row">
       <div class="stat-item"><strong>5,000+</strong><span>Students Trained</span></div>
       <div class="stat-item"><strong>100+</strong><span>Toppers</span></div>
-      <div class="stat-item"><strong>20+</strong><span>Years of Experience</span></div>
+      <div class="stat-item"><strong>20+</strong><span>Years Faculty Experience</span></div>
     </div>
   </section>
   <section class="about-brief" aria-labelledby="about-brief-title">
@@ -682,7 +695,7 @@ function about(){
   <section class="stats-strip" aria-label="About statistics">
     <div class="wrap ab-stats-row">
       <div class="stat-item"><strong>5,000+</strong><span>Students Trained</span></div>
-      <div class="stat-item"><strong>20+</strong><span>Years of Experience</span></div>
+      <div class="stat-item"><strong>20+</strong><span>Years Faculty Experience</span></div>
       <div class="stat-item"><strong>100+</strong><span>Toppers</span></div>
       <div class="stat-item"><strong>9–12</strong><span>Boards, JEE &amp; NEET</span></div>
     </div>
@@ -709,7 +722,7 @@ function about(){
       <div class="ab-timeline">
         <div class="ab-tl-item"><span class="ab-tl-dot" aria-hidden="true"></span><div class="ab-tl-card"><h3>A Humble Beginning</h3><p>Started with focused Physics, Chemistry and Maths batches built on strong fundamentals.</p></div></div>
         <div class="ab-tl-item"><span class="ab-tl-dot" aria-hidden="true"></span><div class="ab-tl-card"><h3>Steady Growth</h3><p>Expanded to Classes 9–12, UP Board, CBSE, ICSE/ISC, JEE Main, NEET and crash courses.</p></div></div>
-        <div class="ab-tl-item"><span class="ab-tl-dot" aria-hidden="true"></span><div class="ab-tl-card"><h3>A Trusted Name</h3><p>20+ years of experience, 5,000+ students trained and 100+ toppers across exams.</p></div></div>
+        <div class="ab-tl-item"><span class="ab-tl-dot" aria-hidden="true"></span><div class="ab-tl-card"><h3>A Trusted Name</h3><p>Faculty with 20+ years of teaching experience, 5,000+ students trained and 100+ toppers across exams.</p></div></div>
       </div>
     </div>
   </section>
