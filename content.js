@@ -15,7 +15,9 @@ const mediaFiles = [
   unsplash('1712762056200-50d8f803ba10'),
   unsplash('1561089489-f13d5e730d72'),
   unsplash('1758685848095-249ad965f4f3'),
-  unsplash('1758270705518-b61b40527e76')
+  unsplash('1758270705518-b61b40527e76'),
+  unsplash('1758691736498-422201cc57da'),
+  unsplash('1661595677003-157c57d7d3e4')
 ];
 
 const courses = [
@@ -116,7 +118,9 @@ const scenes = [
   ['Study material & DPPs','Handwritten notes with highlighters','Labs & materials'],
   ['Classroom session','Students seated in front of chalkboards','Classroom'],
   ['Faculty at the board','A teacher writing formulas on a chalkboard','Classroom'],
-  ['Group study','Students working through problems together around a laptop','Classroom']
+  ['Group study','Students working through problems together around a laptop','Classroom'],
+  ['Digital board lesson','A teacher explaining graphs on a large interactive digital board','Classroom'],
+  ['Tablet teaching','A diagram being drawn step by step with a stylus on a tablet','Independent study']
 ];
 
 const answers = {

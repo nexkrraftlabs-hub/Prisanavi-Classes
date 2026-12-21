@@ -122,6 +122,61 @@ function home(){
     </div>
   </section>
 
+  <section class="u-digital" id="online-learning" aria-labelledby="u-dig-title">
+    <div class="wrap">
+      <div class="u-dig-head">
+        <div>
+          <span class="u-label">Online &amp; digital learning</span>
+          <h2 id="u-dig-title" class="u-h2">Learn live — in class,<br>online or on a tablet</h2>
+        </div>
+        <p>Every lesson is taught step by step on a digital board or tablet, so diagrams, derivations and numericals stay clear whether you sit in the classroom or join from home.</p>
+      </div>
+      <div class="u-dig-grid">
+        <article class="u-dig-card u-dig-board">
+          ${photo(13,'A teacher explaining graphs on a large interactive digital board')}
+          <div class="u-dig-tab">
+            <span class="u-dig-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
+            <h3>Digital board teaching</h3>
+            <p>Concepts, graphs and solved examples on a large digital board — clearer than chalk, easy to revisit.</p>
+          </div>
+        </article>
+        <article class="u-dig-card u-dig-photo">
+          ${photo(14,'A diagram being drawn with a stylus on a tablet')}
+          <div class="u-dig-cap">
+            <span class="u-dig-icon"><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i></span>
+            <h3>Tablet-based teaching</h3>
+            <p>Faculty write every step live on a tablet, so each line of a solution appears as it is explained.</p>
+          </div>
+        </article>
+        <article class="u-dig-card u-dig-photo">
+          ${photo(3,'A student attending a live online class on a laptop')}
+          <div class="u-dig-cap">
+            <span class="u-dig-icon"><i class="fa-solid fa-video" aria-hidden="true"></i></span>
+            <h3>Online live classes</h3>
+            <p>Join live from home and ask your doubts during the class, just like sitting in the room.</p>
+          </div>
+        </article>
+        <article class="u-dig-card u-dig-app">
+          <div class="u-dig-app-text">
+            <span class="u-dig-soon"><span></span>Coming soon</span>
+            <h3>The Prisanavi Classes app</h3>
+            <p>Live classes, study material and Daily Practice Papers together in one app — launching on Google Play.</p>
+            <span class="u-dig-play" aria-label="Coming soon on Google Play"><i class="fa-brands fa-google-play" aria-hidden="true"></i><span><small>Coming soon on</small>Google Play</span></span>
+          </div>
+          <div class="u-phone" aria-hidden="true">
+            <div class="u-phone-screen">
+              <div class="u-phone-top"><img src="assets/mark.svg" alt=""><b>Prisanavi<br>Classes</b></div>
+              <div class="u-phone-live"><span class="u-live-dot"></span>Live now · Physics</div>
+              <div class="u-phone-row"><i class="fa-solid fa-chalkboard"></i>Live classes</div>
+              <div class="u-phone-row"><i class="fa-solid fa-book-open"></i>Study material</div>
+              <div class="u-phone-row"><i class="fa-solid fa-file-pen"></i>Daily Practice Papers</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="u-life" aria-labelledby="u-life-title">
     ${fan}
     <div class="wrap u-split">
