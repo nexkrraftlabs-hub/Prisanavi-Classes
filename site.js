@@ -79,18 +79,8 @@ drawer.onclick = e => {
   if(e.target === drawer || e.target.closest('.closebox')) drawer.close();
 };
 
-// Big Wireframe Footer + Quick Inquiry Banner
-const inboxBanner = (page === 1 || page === 2 || page === 6) ? '' : `<section class="inbox-banner" aria-label="Quick course question">
-  <div class="wrap">
-    <h2>Get Course Guidance &amp; Batch Updates</h2>
-    <p>Have a question about Classes 9–12, JEE Main, NEET, fees, live classes or study material? Start your inquiry right here.</p>
-    <form class="inbox-form" id="quick-ask">
-      <input type="text" id="quick-ask-input" maxlength="200" placeholder="Type your class or question (e.g. Class 12 CBSE timings)" aria-label="Your question">
-      <button type="submit" class="pill"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Ask now</button>
-    </form>
-    <p class="inbox-fine">Opens our validated <a href="contact.html#inquiry">Contact Form</a> with your note pre-filled. No separate phone or WhatsApp buttons are used.</p>
-  </div>
-</section>`;
+// Big Wireframe Footer
+const inboxBanner = '';
 
 $('footer').className = 'site-footer';
 $('footer').innerHTML = `${inboxBanner}
