@@ -80,7 +80,7 @@ drawer.onclick = e => {
 };
 
 // Big Wireframe Footer + Quick Inquiry Banner
-const inboxBanner = page === 6 ? '' : `<section class="inbox-banner" aria-label="Quick course question">
+const inboxBanner = (page === 1 || page === 6) ? '' : `<section class="inbox-banner" aria-label="Quick course question">
   <div class="wrap">
     <h2>Get Course Guidance &amp; Batch Updates</h2>
     <p>Have a question about Classes 9–12, JEE Main, NEET, fees, live classes or study material? Start your inquiry right here.</p>
