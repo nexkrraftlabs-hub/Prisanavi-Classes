@@ -1530,7 +1530,14 @@ img,svg,iframe,video{max-width:100%}
   perspective-origin:50% 50%;
   -webkit-mask-image:none;
   mask-image:none;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
 }
+.hero-slider.is-dragging{cursor:grabbing}
+.hero-slider.is-dragging .hs-card{pointer-events:none}
+.hs-card img{-webkit-user-drag:none;user-select:none}
 .hero-track{
   display:flex;
   align-items:center;

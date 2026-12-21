@@ -813,12 +813,68 @@ function setupHeroCurveSlider(){
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let offset = 0;
   let paused = false;
+  let isDragging = false;
+  let startX = 0;
+  let lastX = 0;
+  let dragDist = 0;
+  let velocity = 0;
   let lastTime = performance.now();
 
+  const wrapOffset = (val) => {
+    const halfTrack = track.scrollWidth / 2;
+    if(halfTrack <= 0) return 0;
+    return ((val % halfTrack) + halfTrack) % halfTrack;
+  };
+
   slider.addEventListener('mouseenter', () => { paused = true; });
-  slider.addEventListener('mouseleave', () => { paused = false; });
+  slider.addEventListener('mouseleave', () => { if(!isDragging) paused = false; });
   slider.addEventListener('focusin', () => { paused = true; });
-  slider.addEventListener('focusout', () => { paused = false; });
+  slider.addEventListener('focusout', () => { if(!isDragging) paused = false; });
+
+  // Mouse & touch swipe / drag support
+  slider.addEventListener('pointerdown', e => {
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    isDragging = true;
+    paused = true;
+    startX = e.clientX;
+    lastX = e.clientX;
+    dragDist = 0;
+    velocity = 0;
+    slider.classList.add('is-dragging');
+    try { slider.setPointerCapture(e.pointerId); } catch {}
+  });
+
+  slider.addEventListener('pointermove', e => {
+    if(!isDragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    dragDist += Math.abs(dx);
+    offset = wrapOffset(offset - dx);
+    velocity = -dx * 22; // Smooth release momentum
+    track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    updateCurve();
+  });
+
+  const endDrag = (e) => {
+    if(!isDragging) return;
+    isDragging = false;
+    slider.classList.remove('is-dragging');
+    if(e.pointerId !== undefined){
+      try { slider.releasePointerCapture(e.pointerId); } catch {}
+    }
+    if(e.pointerType !== 'mouse') paused = false;
+  };
+  slider.addEventListener('pointerup', endDrag);
+  slider.addEventListener('pointercancel', endDrag);
+
+  // Prevent accidental lightbox open after a swipe/drag
+  slider.addEventListener('click', e => {
+    if(dragDist > 6){
+      e.preventDefault();
+      e.stopPropagation();
+      dragDist = 0;
+    }
+  }, true);
 
   function updateCurve(){
     const sWidth = slider.clientWidth || 1;
@@ -829,8 +885,8 @@ function setupHeroCurveSlider(){
       const cCenter = card.offsetLeft + card.offsetWidth / 2 - offset;
       const t = Math.max(-1.25, Math.min(1.25, (cCenter - sCenter) / halfW));
       const t2 = t * t;
-      const rotY = -t * 16;        // Subtle inward curve on left & right cards
-      const transZ = t2 * 36;      // Gentle depth without popping outer cards too much
+      const rotY = -t * 16;           // Subtle inward curve on left & right cards
+      const transZ = t2 * 36;         // Gentle depth without popping outer cards too much
       const scale = 0.96 + t2 * 0.04; // Keep center cards balanced and readable
       card.style.transform = `translateZ(${transZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
     }
@@ -839,15 +895,17 @@ function setupHeroCurveSlider(){
   function tick(now){
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
-    if(!paused && !reduceMotion){
-      const halfTrack = track.scrollWidth / 2;
-      if(halfTrack > 0){
-        offset = (offset + dt * 42) % halfTrack;
-        track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    if(!isDragging){
+      if(Math.abs(velocity) > 8){
+        offset = wrapOffset(offset + velocity * dt);
+        velocity *= 0.92;
+      } else if(!paused && !reduceMotion){
+        offset = wrapOffset(offset + dt * 42);
       }
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
     }
     updateCurve();
-    if(!reduceMotion) requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
   window.addEventListener('resize', updateCurve, {passive:true});
