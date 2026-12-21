@@ -578,7 +578,6 @@ function home(){
 
   return `<div class="hero-wrap hero-centered">
     <div class="wrap hero-head">
-      <span class="hero-pill-badge"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Classes 9–12 · JEE Main · NEET</span>
       <div class="hero-title-row">
         <svg class="hero-doodle-left" viewBox="0 0 42 36" fill="none" aria-hidden="true"><path d="M18 30C16 20 12 12 4 6M32 30C29 18 24 10 18 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <h1>Build Strong Concepts<br>Ace <em>Your Exams.</em></h1>

@@ -2917,3 +2917,15 @@ footer::before{
 .foot-big .foot-contact a:not(.brand):not(.foot-icon-link){color:var(--ink);font-weight:550;display:inline;margin:0;padding:0;font-size:inherit}
 .foot-contact a:hover{color:var(--green)}
 .loc-row p a{color:var(--green);font-weight:650}
+
+/* Smaller Google Play badge */
+.play{font-size:16.5px;padding:7px 16px;gap:9px;border-radius:11px}
+.play svg{width:21px;height:23px}
+.play span{font-size:8.5px;letter-spacing:.7px;margin-bottom:1px}
+.hero-cta-halo{padding:4px;border-radius:15px}
+@media(max-width:1180px){
+  .hero-cta-halo,.hero-cta-halo>a,.hero-cta-halo .play{max-width:230px}
+}
+@media(max-width:740px){
+  .play{font-size:16px;padding:7px 15px}
+}

@@ -11,6 +11,6 @@ window.institute = {
   mapQuery: "Maa Dhaneshwari Homeopathic Hall, Madhuvan Vihar Colony, Malhaur, Chinhat, Lucknow, Uttar Pradesh 226028",  // What the embedded Google Map pins (falls back to address).
   mapLink: "https://maps.app.goo.gl/KpZWycXK45nNKzYz6",  // "Open in Google Maps" / directions link.
   established: "2020",
-  timings: "",   // Optional office/class hours note (e.g. "Mon–Sat, 3:00 PM – 8:00 PM").
+  timings: "Mon–Sat, 4:00 PM – 8:00 PM",   // Optional office/class hours note (e.g. "Mon–Sat, 3:00 PM – 8:00 PM").
   playStore: ""  // Full Google Play URL: https://play.google.com/store/apps/details?id=...
 };
