@@ -297,9 +297,9 @@ const story = ([tag,title,img,lead],i) => `<button type="button" class="story" d
 </button>`;
 
 const highlightItems = [
-  ['fa-solid fa-chalkboard-user','Live Interactive Classes','Classes 9–12 · JEE & NEET','Clear Explanations Before Shortcuts','Every topic starts with a clear visual diagram and worked example so students understand why a formula works before solving timed questions under exam pressure.'],
-  ['fa-solid fa-clipboard-check','Study Material & DPPs','Daily Practice Routine','Turn Every Lesson Into Independent Skill','Short Daily Practice Papers (DPPs) paired with organised chapter notes help students spot concept gaps early and bring exact doubts to the very next live class.'],
-  ['fa-solid fa-award','Board & Entrance Focus','UP Board · CBSE · ICSE / ISC','Balanced School & Competitive Prep','Regular classes match textbook chapter order for neat written derivations, while crash courses build speed and option elimination across mixed question sets.']
+  [3,'Live Interactive Classes','Classes 9–12 · JEE & NEET','Clear Explanations Before Shortcuts','Every topic starts with a clear visual diagram and worked example so students understand why a formula works before solving timed questions under exam pressure.'],
+  [9,'Study Material & DPPs','Daily Practice Routine','Turn Every Lesson Into Independent Skill','Short Daily Practice Papers (DPPs) paired with organised chapter notes help students spot concept gaps early and bring exact doubts to the very next live class.'],
+  [1,'Board & Entrance Focus','UP Board · CBSE · ICSE / ISC','Balanced School & Competitive Prep','Regular classes match textbook chapter order for neat written derivations, while crash courses build speed and option elimination across mixed question sets.']
 ];
 
 function highlightsShowcase(){
@@ -308,7 +308,7 @@ function highlightsShowcase(){
     <div class="highlights-showcase">
       <div class="hl-card" aria-live="polite">
         <div class="hl-author">
-          <span class="hl-avatar" id="hl-icon"><i class="${highlightItems[0][0]}" aria-hidden="true"></i></span>
+          <span class="hl-avatar" id="hl-icon">${photo(highlightItems[0][0],highlightItems[0][1])}</span>
           <div><strong id="hl-title">${highlightItems[0][1]}</strong><span id="hl-sub">${highlightItems[0][2]}</span></div>
         </div>
         <div class="hl-stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
@@ -682,8 +682,8 @@ function expandPages(){
     });
     $$('[data-hl]').forEach(dot=>dot.onclick=()=>{
       const idx = Number(dot.dataset.hl);
-      const [icon,title,sub,headingText,desc] = highlightItems[idx];
-      $('#hl-icon').innerHTML = `<i class="${icon}" aria-hidden="true"></i>`;
+      const [imgIdx,title,sub,headingText,desc] = highlightItems[idx];
+      $('#hl-icon').innerHTML = photo(imgIdx,title);
       $('#hl-title').textContent = title;
       $('#hl-sub').textContent = sub;
       $('#hl-heading').textContent = headingText;
