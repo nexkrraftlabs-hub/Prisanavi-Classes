@@ -436,6 +436,31 @@ function home(){
       </div>
     </div>
   </section>
+  <section class="courses-overview" aria-labelledby="courses-overview-title">
+    <div class="wrap">
+      <div class="co-head">
+        <h2 id="courses-overview-title">Our Courses</h2>
+        <p>Comprehensive coaching programs for school and competitive exams.</p>
+      </div>
+      <div class="co-grid">
+        <div class="co-card">
+          <h3>School Coaching</h3>
+          <p>Foundation and board exam support in Physics, Chemistry &amp; Maths for Classes 9th to 12th.</p>
+          <a class="co-btn" href="courses.html">View Course</a>
+        </div>
+        <div class="co-card">
+          <h3>JEE Coaching</h3>
+          <p>Focused IIT-JEE &amp; JEE Main entrance exam preparation with study material, DPPs and live classes.</p>
+          <a class="co-btn" href="courses.html#course-0">View Course</a>
+        </div>
+        <div class="co-card">
+          <h3>NEET Coaching</h3>
+          <p>Dedicated NEET entrance exam preparation in Physics &amp; Chemistry with timed practice sets.</p>
+          <a class="co-btn" href="courses.html#course-1">View Course</a>
+        </div>
+      </div>
+    </div>
+  </section>
   ${catalog(true)}
   <section class="wrap latest">${heading('Latest Stories & Study Guides',button('blog.html','Read more articles','outline','fa-solid fa-newspaper'))}<div class="stories">${stories.slice(0,4).map(story).join('')}</div></section>
   ${highlightsShowcase()}
