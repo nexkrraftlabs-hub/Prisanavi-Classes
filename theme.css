@@ -3,6 +3,7 @@
    Loaded after style.css on every page.
    ===================================================================== */
 :root{
+  --htop:clamp(10px,1.2vw,16px);
   --hx:clamp(12px,1.9vw,26px);
   --red:#a3002f;
   --red-dark:#7a0023;
@@ -242,19 +243,23 @@ footer h3 i{display:none}
 .u-line > span{display:block}
 .u-hero-sub{color:#ffd6df;font-family:var(--sans);font-size:clamp(10.5px,.9vw,12.5px);text-transform:uppercase;letter-spacing:.04em;line-height:1.6;margin:0}
 
-/* Home header: transparent over the photo, red bar with a rounded inner corner */
+/* Home top: no header strip. The page itself is red; the photo sits inset in it,
+   with a tab rising at top-left for the logo and the nav resting on the red page. */
 body[data-page="0"] header:not(.scrolled){background:transparent;box-shadow:none}
-body[data-page="0"] header:not(.scrolled) .bar{position:relative;isolation:isolate}
-body[data-page="0"] header:not(.scrolled) .bar::before{
-  content:"";position:absolute;z-index:-1;top:0;bottom:0;
-  left:var(--tabw,220px);right:calc(-1 * var(--hx));
+body[data-page="0"] header:not(.scrolled) .bar > .brand{background:transparent;padding-top:var(--htop)}
+.u-hero{padding-top:var(--htop)}
+.u-hero-frame::before{
+  content:"";position:absolute;z-index:1;top:0;
+  left:var(--tabw,220px);right:0;
+  height:calc(72px - var(--htop));
   background:var(--red);
   border-bottom-left-radius:22px;
 }
-body[data-page="0"] header:not(.scrolled) .bar::after{
-  content:"";position:absolute;z-index:-1;top:0;bottom:0;right:100%;width:var(--hx);background:var(--red);
+.u-hero-frame::after{
+  content:"";position:absolute;z-index:1;right:0;top:calc(72px - var(--htop));
+  width:22px;height:22px;
+  background:radial-gradient(circle at 0 100%,transparent 21.5px,var(--red) 22px);
 }
-body[data-page="0"] header:not(.scrolled) .brand{border-radius:20px 20px 0 0;background:var(--cream)}
 
 /* Opening animation */
 @media (prefers-reduced-motion:no-preference){
@@ -267,7 +272,7 @@ body[data-page="0"] header:not(.scrolled) .brand{border-radius:20px 20px 0 0;bac
   .u-hero-sub{animation:uFadeUp .8s ease 1.45s both}
   body[data-page="0"] header .brand{animation:uDrop .8s cubic-bezier(.2,.8,.2,1) 1.15s both}
   body[data-page="0"] header nav,body[data-page="0"] header .nav-right{animation:uDrop .8s cubic-bezier(.2,.8,.2,1) 1.3s both}
-  body[data-page="0"] header .bar::before{animation:uFadeIn .6s ease 1.1s both}
+  .u-hero-frame::before,.u-hero-frame::after{animation:uFadeIn .6s ease 1.1s both}
 }
 @keyframes uHeroGrow{
   0%{clip-path:inset(58% 34% 6% 34% round 14px)}
@@ -478,7 +483,7 @@ body[data-page="0"] header:not(.scrolled) .brand{border-radius:20px 20px 0 0;bac
 .site-footer .brand img{filter:brightness(0) invert(1)}
 
 /* ---- Logo sits directly on the hero photo (home, top of page) ---- */
-body[data-page="0"] header:not(.scrolled) .bar > .brand{background:transparent;padding-left:clamp(14px,1.6vw,22px)}
+body[data-page="0"] header:not(.scrolled) .bar > .brand{padding-left:clamp(14px,1.6vw,22px)}
 header .bar > .brand .brand-text{font-size:clamp(21px,1.75vw,26px)}
 header .bar > .brand img{width:clamp(42px,3.6vw,54px);height:auto}
 

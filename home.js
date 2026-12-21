@@ -219,7 +219,7 @@ function setupHomeV2(){
   // Red header bar starts right after the cream logo tab
   const bar = document.querySelector('header .bar');
   const tab = document.querySelector('header .bar > .brand');
-  const syncTab = () => bar && tab && bar.style.setProperty('--tabw', `${tab.offsetWidth}px`);
+  const syncTab = () => bar && tab && document.documentElement.style.setProperty('--tabw', `${tab.offsetWidth}px`);
   syncTab();
   addEventListener('resize', syncTab, {passive:true});
   addEventListener('scroll', () => { if(scrollY < 40) requestAnimationFrame(syncTab); }, {passive:true});
