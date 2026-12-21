@@ -1416,7 +1416,10 @@ img,svg,iframe,video{max-width:100%}
   .story-meta{flex-wrap:wrap;gap:4px 8px}
   .choices button{flex:1 1 calc(33.33% - 8px);justify-content:center;text-align:center;padding:9px 8px}
   .prompts .pill{width:100%}
-  .foot-big{grid-template-columns:1fr;gap:24px}
+  .foot-big{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+  .foot-big>div:first-child{grid-column:1/-1}
+  .foot-big h3{font-size:14px;gap:6px}
+  .foot-big a:not(.brand):not(.foot-icon-link){font-size:13.5px}
   .popular .tile{flex:0 0 82%}
   summary{font-size:16.5px;padding:16px 0}
 }
