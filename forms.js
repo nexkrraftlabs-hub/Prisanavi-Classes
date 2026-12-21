@@ -3,6 +3,7 @@ const ready = /^[1-9]\d{7,14}$/.test(whatsappDigits);
 const addressText = (config.address || '').trim();
 const landmarkText = (config.landmark || '').trim();
 const timingsText = (config.timings || '').trim();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function field(label,name,options,extra='',required=true){
   const star = required ? '<span class="req" aria-hidden="true">*</span>' : '';
@@ -40,19 +41,34 @@ function contact(){
     'Use the general inquiry form for questions or the admission form to request a batch. All inquiries are routed directly to the institute’s WhatsApp once configured.',
     button('#inquiry','General inquiry','outline','fa-solid fa-envelope')+button('#admission','Admission form','solid','fa-solid fa-file-signature')+button('#location','Map & location','soft-btn','fa-solid fa-location-dot')
   )+
-  `<section class="wrap pair forms">${inquiry(false)}${inquiry(true)}</section>
+  `<section class="wrap contact-strip" aria-label="Quick contact options">
+    ${[
+      ['fa-brands fa-whatsapp','WhatsApp',ready?`+${whatsappDigits}`:'Number coming soon',ready?`https://wa.me/${whatsappDigits}`:'#inquiry',ready?'Chat with us':'Use the form below'],
+      ['fa-solid fa-location-dot','Visit us',addressText||'Address coming soon','#location','See on map'],
+      ['fa-solid fa-clock','Class hours',timingsText||'Ask via inquiry form','#inquiry','Ask a question'],
+      ['fa-solid fa-file-signature','Admissions','Classes 9–12 · JEE · NEET','#admission','Apply now']
+    ].map(([icon,label,value,href,cta])=>`<a class="cs-card" href="${href}"${href.startsWith('http')?' target="_blank" rel="noopener noreferrer"':''}>
+      <span class="cs-icon"><i class="${icon}" aria-hidden="true"></i></span>
+      <span class="cs-label">${label}</span>
+      <span class="cs-value">${esc(value)}</span>
+      <span class="cs-cta">${cta} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    </a>`).join('')}
+  </section>
+  <section class="wrap pair forms">${inquiry(false)}${inquiry(true)}</section>
   <section class="wrap" id="location">
-    <small><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Visit or locate us</small>
-    <h2>Google Maps &amp; location details</h2>
-    <p style="max-width:660px;margin-bottom:26px">Address, directions and institute hours are managed centrally in <code>config.js</code> so nothing is guessed or invented.</p>
+    <div class="section-head">
+      <small><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Visit or locate us</small>
+      <h2>Find us on the map</h2>
+      <p>Drop by the institute to meet the faculty, see the classrooms and discuss the right batch for your class and target exam.</p>
+    </div>
     <div class="location-grid">
       <div class="map-card">
         ${addressText
           ? `<iframe title="Prisanavi Classes location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(addressText)}&amp;output=embed"></iframe>`
           : `<div class="mapempty"><div class="mapempty-inner">
-              <div class="mapempty-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot" style="color:var(--green)"></i></div>
-              <h3>Map setup needed</h3>
-              <p>Google Maps will appear here automatically once the institute’s postal address is added to <code>window.institute.address</code> inside <code>config.js</code>.</p>
+              <div class="mapempty-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></div>
+              <h3>Map coming soon</h3>
+              <p>Our exact location will appear here shortly. Meanwhile, send an inquiry and we’ll share directions.</p>
             </div></div>`}
       </div>
       <div class="location-card">
@@ -68,10 +84,6 @@ function contact(){
           <small><i class="fa-solid fa-clock" aria-hidden="true"></i>Office / class hours</small>
           <p id="timings-display" class="${timingsText?'':'is-empty'}"></p>
         </div>
-        <div class="loc-row">
-          <small><i class="fa-solid fa-route" aria-hidden="true"></i>Inquiry routing</small>
-          <p class="${ready?'':'is-empty'}">${ready?'Configured — both forms route validated drafts to WhatsApp.':'Setup needed — add WhatsApp number in config.js to enable form routing.'}</p>
-        </div>
         ${addressText
           ? `<a class="pill outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(addressText)}"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Open in Google Maps ${arrow}</a>`
           : ''}
@@ -81,9 +93,9 @@ function contact(){
 }
 
 function setupForms(){
-  $('#address-display').textContent = addressText || 'Setup needed — add institute address in config.js.';
-  $('#landmark-display').textContent = landmarkText || 'Not configured yet (optional field in config.js).';
-  $('#timings-display').textContent = timingsText || 'Not configured yet (optional field in config.js).';
+  $('#address-display').textContent = addressText || 'Full address will be updated here soon.';
+  $('#landmark-display').textContent = landmarkText || 'Ask us for directions in the inquiry form.';
+  $('#timings-display').textContent = timingsText || 'Share your preferred timing in the inquiry form.';
 
   const params = new URLSearchParams(location.search);
   const index = params.get('course');
@@ -176,6 +188,23 @@ if(page === 5){
 
 if(page === 6) setupForms();
 expandPages();
+
+// Scroll-reveal for section content + floating back-to-top button
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && 'IntersectionObserver' in window){
+    const targets = $$('#main > section, #main > .band, #main > div:not(.intro):not(.hero-wrap)').filter(el => el.getBoundingClientRect().top > innerHeight * 0.9);
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }), {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    targets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+  document.body.insertAdjacentHTML('beforeend','<a href="#main" class="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>');
+  const toTop = $('.to-top');
+  const sync = () => toTop.classList.toggle('show', scrollY > 700);
+  addEventListener('scroll', sync, {passive:true});
+  sync();
+})();
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
