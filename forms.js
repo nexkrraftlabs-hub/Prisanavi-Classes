@@ -35,9 +35,9 @@ function inquiry(admission){
     <label>${admission?'Additional questions (optional)':'Message<span class="req" aria-hidden="true">*</span>'}
       <textarea class="form-control" rows="4" name="Message" maxlength="600" ${admission?'':'required minlength="10"'} placeholder="${admission?'Share preferred timings, target exam or questions':'Write at least 10 characters'}"></textarea>
     </label>
-    <p class="note ${ready?'is-ready':''}" role="status"><i class="fa-solid ${ready?'fa-circle-check':'fa-triangle-exclamation'}" aria-hidden="true" style="margin-right:6px"></i>${ready
-      ? 'Ready to send: submitting opens your pre-filled draft in WhatsApp so you can review and press Send.'
-      : 'Setup needed — the institute’s WhatsApp number is not configured yet in config.js. Validation works, but inquiries cannot be routed until a valid number is added.'}</p>
+    ${ready
+      ? '<p class="note is-ready" role="status"></p>'
+      : '<p class="note" role="status"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true" style="margin-right:6px"></i>Setup needed — the institute’s WhatsApp number is not configured yet in config.js. Validation works, but inquiries cannot be routed until a valid number is added.</p>'}
     <button type="submit" class="pill solid"><i class="fa-solid ${admission?'fa-file-signature':'fa-paper-plane'}" aria-hidden="true"></i> ${admission?'Request admission':'Submit inquiry'} ${arrow}</button>
   </form>`;
 }

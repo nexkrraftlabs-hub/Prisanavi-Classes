@@ -479,7 +479,7 @@ function homeExtraSections(){
           <button type="submit" class="about-brief-btn">Submit Enquiry</button>
         </div>
         <p class="ref-enq-note" id="home-enq-status" role="status">${ready
-          ? 'Submitting opens your validated inquiry draft in WhatsApp so you can review and press Send.'
+          ? ''
           : 'Setup needed — configure the institute WhatsApp number in config.js to route inquiries.'}</p>
       </form>
     </div>
@@ -956,7 +956,7 @@ function coursesPage(){
           <button type="submit" class="about-brief-btn" style="white-space:nowrap">Request Guidance</button>
         </div>
         <p class="ref-enq-note" id="crs-help-status" role="status">${waReady
-          ? 'Submitting opens your draft in WhatsApp so you can review and press Send.'
+          ? ''
           : 'Setup needed — configure the institute WhatsApp number in config.js to route requests.'}</p>
       </form>
     </div>
@@ -1250,7 +1250,7 @@ function contactMore(){
   </div></section>`+
   featureRows('After you submit','How an inquiry works',[
     ['Review your details','Check your mobile number and course. Avoid sharing passwords, identification numbers or payment details in the message.','','fa-solid fa-user-check'],
-    ['Send your request','Once the institute WhatsApp number is configured, submitting opens a WhatsApp draft. Review the text and press Send there.','','fa-solid fa-paper-plane'],
+    ['Send your request','Your details reach the institute on WhatsApp. Just review the message and tap Send.','','fa-solid fa-paper-plane'],
     ['Confirm the batch','Ask for the start date, lesson format, fees and available places. Wait for confirmation from the institute before treating admission as complete.','','fa-solid fa-circle-check']
   ])+
   `<section class="wrap"><h2>Admission questions</h2>${questions(answers.Admissions)}</section>`;
