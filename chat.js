@@ -117,7 +117,7 @@
   document.body.insertAdjacentHTML('beforeend', `
     <button type="button" class="pc-launch" aria-controls="pc-panel" aria-expanded="false">
       <span class="pc-launch-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
-      <span class="pc-launch-text">Poochiye<small>Chat with us</small></span>
+      <span class="pc-launch-text">Chat</span>
     </button>
     <section class="pc-panel" id="pc-panel" role="dialog" aria-label="Chat with Prisanavi Classes" hidden>
       <div class="pc-head">
