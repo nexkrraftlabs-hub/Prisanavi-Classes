@@ -838,3 +838,8 @@ body.pc-open .pc-launch{opacity:0;pointer-events:none}
   body.pc-open{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.pc-panel{animation:none}.pc-typing span{animation:none}}
+
+/* Crawlable text shown only until the page script renders the real page */
+.seo-fallback{max-width:860px;margin:0 auto;padding:120px 20px 60px;color:var(--ink)}
+.seo-fallback h1{font-size:clamp(28px,4vw,44px);margin-bottom:16px}
+.seo-fallback ul{padding-left:18px}
